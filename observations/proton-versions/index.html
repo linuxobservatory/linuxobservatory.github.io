@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="What the three Proton names in Linux Observatory recordings tell you about the game, its fixes and the runtime on Fedora.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/observations/proton-versions/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Proton Experimental, GE-Proton and Proton-CachyOS SLR | Linux Observatory">
+<meta property="og:description" content="What the three Proton names in Linux Observatory recordings tell you about the game, its fixes and the runtime on Fedora.">
+<meta property="og:url" content="https://linuxobservatory.github.io/observations/proton-versions/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux gaming under observation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proton Experimental, GE-Proton and Proton-CachyOS SLR | Linux Observatory">
+<meta name="twitter:description" content="What the three Proton names in Linux Observatory recordings tell you about the game, its fixes and the runtime on Fedora.">
+<title>Proton Experimental, GE-Proton and Proton-CachyOS SLR | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Proton Experimental, GE-Proton and Proton-CachyOS SLR | Linux Observatory", "description": "What the three Proton names in Linux Observatory recordings tell you about the game, its fixes and the runtime on Fedora.", "url": "https://linuxobservatory.github.io/observations/proton-versions/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+</head>
+<body class="page-proton-versions">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> INDEPENDENT FIELD OBSERVATIONS <span class="rail-slash">/</span> LINUX GAMING</span><span class="rail-right">COPENHAGEN · OPERATED BY EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/" aria-label="Linux Observatory homepage"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Primary navigation" class="primary-nav">
+<a href="/start-here/" >Start here</a>
+<a href="/observations/" >Observations</a>
+<a href="/methodology/" >Method</a>
+<a href="/graphics-stack/" >Graphics stack</a>
+<a href="/learn/" >Learn</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">View footage <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+<button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+<a href="/start-here/">Start here</a><a href="/observations/">Observations</a><a href="/methodology/">Methodology</a><a href="/graphics-stack/">Graphics stack</a><a href="/learn/">Learn</a><a href="/blog/">Blog</a><a href="/test-environment/">Test environment</a><a href="/about/">About</a><a href="/faq/">FAQ</a>
+<a href="/support/">Support</a></nav></header>
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/">HOME</a><span>/</span><a href="/observations/">OBSERVATIONS</a><span>/</span>PROTON</div><div class="eyebrow">RECORDING GUIDE</div><h1>Proton Experimental, GE-Proton and Proton-CachyOS SLR</h1><p class="lead">What the three Proton names in Linux Observatory recordings tell you about the game, its fixes and the runtime on Fedora.</p><div class="article-byline">LINUX OBSERVATORY · <span>EXPLANATORY GUIDE</span> · UPDATED NOVEMBER 2026 · NO BENCHMARK DATA USED</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><h2 id="proton">What is Proton?</h2><p>Proton helps Windows games run on Linux. It uses Wine to handle the Windows functions a game calls. For many games it also translates Direct3D graphics into Vulkan. A Proton build is a particular combination of those components and patches. A native Linux build of a game runs directly on Linux.</p>
+<h2 id="experimental">Proton Experimental</h2><p>Valve maintains Experimental as a public testing branch. It is the first of these three I’d try when Steam’s default choice has trouble with a game. Valve’s changelog is specific enough to test against: a November 2026 update addressed a hitch in Deep Rock Galactic when clicking the mouse. If that’s the symptom, repeat the same action after switching. Experimental changes over time, so a recording date helps identify what was available during a run.</p>
+<h2 id="ge">GE-Proton</h2><p>Also called Proton-GE, this community build comes from GloriousEggroll. It includes additional patches for video playback and a system called protonfixes that automatically applies workarounds for individual games. Suppose the menu opens and the game runs, but the intro plays audio over a black screen. GE is worth trying on that exact scene. A label such as GE-Proton11-12 identifies a particular release, which matters when trying to reproduce the result.</p>
+<h2 id="slr">Proton-CachyOS SLR</h2><p>CachyOS maintains its own build with selected patches, fixes and experimental features. SLR stands for <strong>Steam Linux Runtime</strong>. It identifies the edition built to use Steam’s shared set of Linux libraries. The native CachyOS package instead relies on system libraries. This explains why a recording can say both Fedora and Proton-CachyOS SLR: Fedora is the operating system, and CachyOS supplies the Proton build. Look at the specific CachyOS release notes when deciding whether a change is relevant to your game.</p>
+<h2 id="footage">Reading the footage</h2><p>Start with something repeatable: the same cutscene, the same camera turn, or the same stretch of road. For a frame-pacing comparison, keep the driver, resolution and graphics settings fixed, warm up each build and repeat the route. Watch for a spike in MangoHud’s frame-time graph at the moment you feel a hitch. A single run documents how that build behaved on that machine. Ranking builds takes comparable runs.</p><h2>Project sources</h2><ul><li><a href="https://github.com/ValveSoftware/Proton/wiki/Proton-Versions">Valve’s Proton versions</a></li><li><a href="https://github.com/ValveSoftware/Proton/wiki/Changelog">Valve’s changelog</a></li><li><a href="https://github.com/GloriousEggroll/proton-ge-custom">GE-Proton project</a></li><li><a href="https://github.com/CachyOS/proton-cachyos">Proton-CachyOS project and releases</a></li></ul><p><a href="/observations/">Explore the recordings →</a></p></article><aside class="article-aside" aria-label="On this page"><div class="eyebrow">ON THIS PAGE</div><a href="#proton">What is Proton?</a><a href="#experimental">Proton Experimental</a><a href="#ge">GE-Proton</a><a href="#slr">Proton-CachyOS SLR</a><a href="#footage">Reading the footage</a></aside></div></section></main>
+<footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">THE FOOTAGE IS THE EVIDENCE.</div><h2>See it for yourself.</h2><p>A single run documents what happened under specific conditions. Watch the recording. Inspect the on-screen metrics. Ask better questions.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Explore the YouTube channel <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens a new tab)</span></a></div><div class="footer-links"><div><span>EXPLORE</span><a href="/start-here/">New to Linux?</a><a href="/observations/">Observations</a><a href="/metrics/">Understand the numbers</a><a href="/extreme-resolution/">Beyond 4K</a><a href="/learn/">Technical field guides</a></div><div><span>THE PROJECT</span><a href="/support/">Support the tests</a><a href="/blog/">Blog</a><a href="/methodology/">Methodology</a><a href="/test-environment/">Test environment</a><a href="/about/">About the observatory</a><a href="/operator/">Operator</a><a href="/faq/">FAQ</a><a href="/contact/">Contact & attribution</a></div></div></div><div class="shell footer-bottom"><a href="/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Independent. Unsponsored. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Attribution</a></span></div></footer>
+<script src="/assets/site.js?v=20261111" defer></script>
+</body></html>
