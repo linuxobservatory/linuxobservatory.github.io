@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=['/','/about/','/start-here/'];LANGS=['en','da','de','zh-Hans'];BASE='https://linuxobservatory.github.io'
+PAGES=['/', '/about/', '/start-here/', '/learn/', '/learn/frame-pacing/', '/learn/mangohud/', '/learn/radv/', '/learn/extreme-resolution/'];LANGS=['en','da','de','zh-Hans'];BASE='https://linuxobservatory.github.io'
 class Page(HTMLParser):
  def __init__(self,s):
   super().__init__();self.tags=[];self.feed(s)
@@ -45,4 +45,4 @@ paths=[ROOT/('' if l=='en' else l.lower())/p.strip('/')/'index.html' for l in LA
 before={p:p.read_bytes() for p in paths}
 subprocess.run(['python3',str(ROOT/'scripts/build-translations.py')],check=True)
 assert all(p.read_bytes()==v for p,v in before.items()),'Non-deterministic generator'
-print('PASS: 12 pages, reciprocal hreflang, schema, canonical URLs, local links and fragments, assets, metrics, English content, deterministic generation.')
+print('PASS: 32 pages, reciprocal hreflang, schema, canonical URLs, local links and fragments, assets, metrics, English content, deterministic generation.')

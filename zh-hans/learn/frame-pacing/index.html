@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="为什么 100 FPS 的游戏仍会卡顿？ | Linux Observatory">
+<meta property="og:description" content="从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。">
+<meta property="og:url" content="https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory：观察 Linux 游戏表现">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么 100 FPS 的游戏仍会卡顿？ | Linux Observatory">
+<meta name="twitter:description" content="从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。">
+<title>为什么 100 FPS 的游戏仍会卡顿？ | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "为什么 100 FPS 的游戏仍会卡顿？ | Linux Observatory", "description": "从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。", "url": "https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/", "inLanguage": "zh-Hans", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/frame-pacing/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/frame-pacing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="打开导航" data-nav-close="关闭导航" class="page-learn-frame-pacing">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> 独立实地观察 <span class="rail-slash">/</span> LINUX 游戏</span><span class="rail-right">哥本哈根 · 由 EDIZ INIZIEL 运营</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/zh-hans/" aria-label="Linux Observatory 首页"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="主导航" class="primary-nav">
+<a href="/zh-hans/start-here/">从这里开始</a>
+<a href="/observations/">观察记录</a>
+<a href="/methodology/">方法</a>
+<a href="/graphics-stack/">图形栈</a>
+<a href="/zh-hans/learn/">学习</a>
+<a href="/blog/">博客</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">观看实况 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开 YouTube）</span></a>
+<button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
+<a href="/zh-hans/start-here/">从这里开始</a><a href="/observations/">观察记录</a><a href="/methodology/">方法论</a><a href="/graphics-stack/">图形栈</a><a href="/zh-hans/learn/">学习</a><a href="/blog/">博客</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于</a><a href="/faq/">常见问题</a>
+<a href="/support/">支持</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="语言"><div class="shell language-inner"><span>语言</span><a href="/learn/frame-pacing/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/frame-pacing/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/frame-pacing/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/frame-pacing/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans" aria-current="page">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/zh-hans/">首页</a><span>/</span><a href="/zh-hans/learn/">技术指南</a><span>/</span>帧节奏</div><div class="eyebrow">技术指南 / 帧节奏</div><h1>为什么 100 FPS 的游戏仍会卡顿？</h1><p class="lead">从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。</p><div class="article-byline">LINUX OBSERVATORY · <span>技术指南</span> · 2026 年 11 月更新 · 未使用基准测试数据</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">计数器显示 100 FPS，看起来很高。可镜头一转，画面突然一顿。这两件事怎么会同时发生？</p>
+<h2 id="fps">FPS 是平均值</h2>
+<p>游戏生成一张张独立的画面，由显示器依次呈现。FPS 意为每秒帧数。读数为 100 FPS，表示在测量区间内平均每秒约生成一百帧。这些帧之间的间隔仍可能长短不一。</p>
+<p>想象两位鼓手一分钟都敲了六十下。一位节奏稳定，另一位中途停顿再加速赶上。次数相同，听感却不同。帧输出的节奏也是如此。</p>
+<h2 id="frame-time">用帧时间看清节奏</h2>
+<p>帧时间通常以毫秒计。若 60 FPS 完全均匀，每帧间隔约为 16.7 毫秒（1,000 ÷ 60）。均匀的 100 FPS 则对应 10 毫秒。</p>
+<p>每帧的工作量会变化：加载新区域、编译着色器、CPU 执行复杂任务、驱动停顿或显示链路的不规则延迟，都可能拉长间隔。平均帧率恢复后，浮层曲线上仍可能看见尖峰。</p>
+<figure class="figure"><svg viewBox="0 0 700 265" role="img" aria-label="曲线为模拟示例。高处的尖峰代表个别耗时较长的帧。"><rect width="700" height="265" fill="#13191b"/><g stroke="#3b4748" stroke-width="1"><path d="M35 38 H675 M35 81 H675 M35 124 H675 M35 167 H675 M35 210 H675"/></g><g font-family="Arial,sans-serif" font-size="13" fill="#c9d1ce"><text x="36" y="26">平均值相近的两种帧时间曲线</text><text x="35" y="235">较均匀的帧输出</text><text x="365" y="235">不均匀的帧输出</text></g><path d="M35 155 L55 159 L75 154 L95 157 L115 154 L135 160 L155 153 L175 156 L195 158 L215 154 L235 157 L255 154 L275 160 L295 155 L315 159" stroke="#9ee0c0" stroke-width="3" fill="none"/><path d="M365 155 L385 159 L405 154 L425 48 L445 154 L465 159 L485 155 L505 51 L525 156 L545 160 L565 158 L585 55 L605 158 L625 155 L645 160 L665 158" stroke="#ff727d" stroke-width="3" fill="none"/></svg><figcaption>曲线为模拟示例。高处的尖峰代表个别耗时较长的帧。</figcaption></figure>
+<p>调查卡顿时，先找耗时尖峰，再看当时游戏里发生了什么。观察只能提供调查起点，曲线本身不能确定原因。</p>
+<h2 id="lows">“1% low”是什么意思？</h2>
+<p>1% low 试图概括表现较慢的那部分帧。不同工具算法不一：有些采用帧时间百分位数，有些对最慢的百分之一帧取平均后换算为类似 FPS 的数值。因此跨来源比较前要先核对算法。</p>
+<p>可以把它理解为“慢的时候有多慢？”单个统计量看不出卡顿发生在哪、是否扎堆或由什么引起。详细分析时，逐帧原始计时更有用。</p>
+<h2 id="diagnose">游戏卡顿时该检查什么？</h2>
+<ol><li>先看规律：是单次尖峰、周期性卡顿，还是一直不均匀？</li><li>回看当时的场景：是否正在加载、转动镜头、打开菜单或渲染复杂画面？</li><li>记录游戏版本、画质设置、分辨率、驱动、Proton 运行环境和浮层设置。</li><li>检查测量工具本身是否改变了游戏行为。它们也会带来额外开销或引入错误。</li><li>单个尖峰不能证明 GPU、着色器编译器、Proton 或 Linux 有缺陷。</li></ol>
+<p>Linux Observatory 的连续录像保留了现场。你可以把游戏事件与同一时刻的读数对应起来，这是单看平均值做不到的。</p>
+<h2 id="sources">延伸阅读</h2>
+<p>MangoHud 可以显示并记录帧时间，支持的显示选项和日志行为见 <a href="https://github.com/flightlessmango/MangoHud" target="_blank" rel="noopener noreferrer">MangoHud 文档</a>。DXVK 有自己的监测选项，不同工作负载下表现也会变化，详见 <a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK 项目文档</a>。</p>
+<div class="callout"><strong>要点</strong><p>FPS 回答“有多少帧”，帧时间帮助回答“有多均匀”。两者单独都不能解释“为什么”。</p></div><p style="margin-top:38px"><a class="arrow-link" href="/zh-hans/learn/">← 返回指南目录</a></p></article><aside class="article-aside" aria-label="本页内容"><div class="eyebrow">本页内容</div><a href="#fps">FPS 是平均值</a><a href="#frame-time">用帧时间看清节奏</a><a href="#lows">“1% low”是什么意思？</a><a href="#diagnose">游戏卡顿时该检查什么？</a><a href="#sources">延伸阅读</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">资料性质</div><p class="small-note">本文用于解释概念，不是受控对比或游戏实测记录。示意图使用模拟数据。</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>首页、关于、入门和四篇技术指南均提供四种语言。视频原标题为英文。</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">录像就是证据。</div><h2>亲自看看。</h2><p>一次运行记录了特定条件下发生的情况。观看录像，查看屏幕指标，提出更好的问题。</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">探索 YouTube 频道 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开）</span></a></div><div class="footer-links"><div><span>探索</span><a href="/zh-hans/start-here/">刚接触 Linux？</a><a href="/observations/">观察记录</a><a href="/metrics/">理解数值</a><a href="/extreme-resolution/">超越 4K</a><a href="/zh-hans/learn/">技术指南</a></div><div><span>项目</span><a href="/support/">支持测试</a><a href="/blog/">博客</a><a href="/methodology/">方法论</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于观测站</a><a href="/operator/">运营者</a><a href="/faq/">常见问题</a><a href="/contact/">联系与署名</a></div></div></div><div class="shell footer-bottom"><a href="/zh-hans/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>独立。无赞助。Ediz Iniziel。</span><span>© 2026 Linux Observatory · <a href="/contact/">署名</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

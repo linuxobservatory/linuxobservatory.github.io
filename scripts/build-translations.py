@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 import json, re
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://linuxobservatory.github.io'
-PAGES=['/','/about/','/start-here/']
+PAGES=['/', '/about/', '/start-here/', '/learn/', '/learn/frame-pacing/', '/learn/mangohud/', '/learn/radv/', '/learn/extreme-resolution/']
 LANGS={'en':'English','da':'Dansk','de':'Deutsch','zh-Hans':'简体中文'}
 LOCALES={'en':'en_US','da':'da_DK','de':'de_DE','zh-Hans':'zh_CN'}
 
@@ -31,6 +31,7 @@ class Translate(HTMLParser):
     if k in ('alt','aria-label','title','data-watch-label','data-error-label') or (tag=='meta' and k=='content'): v=self.value(v)
     if k=='href' and v in PAGES: v=url(self.lang,v)
     if tag=='html' and k=='lang': v=self.lang
+   if tag=='svg' and k=='viewbox': k='viewBox'
    new.append(k if v is None else k+'="'+escape(v,quote=True)+'"')
   self.out.append('<'+tag+(' '+' '.join(new) if new else '')+'>')
  def handle_startendtag(self,tag,attrs):
@@ -61,7 +62,11 @@ for index,page in enumerate(PAGES):
    class Joined(Translate):
     def __init__(self,mapping,lang):
      super().__init__(mapping,lang);self.convert_charrefs=True
-   parser=Joined(data['strings'],lang);parser.feed(original); result=''.join(parser.out)
+   # Translate complete phrases that contain inline links or emphasis.
+   localized=original
+   for phrase, translation in data.get('fragments', {}).items():
+    localized=localized.replace('>'+phrase+'<','>'+translation+'<')
+   parser=Joined(data['strings'],lang);parser.feed(localized); result=''.join(parser.out)
   canonical=BASE+url(lang,page)
   title=re.search(r'<title>(.*?)</title>',result,re.S).group(1)
   description=(re.search(r'<meta name="description" content="(.*?)"',original).group(1) if lang=='en' else data['descriptions'][index])
@@ -78,7 +83,7 @@ for index,page in enumerate(PAGES):
   head='\n'+''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE+url(l,page)}">\n' for l in LANGS)
   head+=f'<link rel="alternate" hreflang="x-default" href="{BASE+page}">\n<meta property="og:locale" content="{LOCALES[lang]}">\n'
   head+=''.join(f'<meta property="og:locale:alternate" content="{LOCALES[l]}">\n' for l in LANGS if l!=lang)
-  head+='<link rel="stylesheet" href="/assets/languages.css?v=20261117">\n<script src="/assets/languages.js?v=20261117"></script>\n'
+  head+='<link rel="stylesheet" href="/assets/languages.css?v=20261117">\n<script src="/assets/languages.js?v=20261129"></script>\n'
   result=result.replace('</head>',block(head)+'</head>')
   label=data.get('label','Language')
   nav=f'<nav class="language-nav" aria-label="{label}"><div class="shell language-inner"><span>{label}</span>'
@@ -104,4 +109,4 @@ for l in LANGS:
   entry=BASE+url(l,p)
   if entry not in existing:existing.append(entry)
 txt.write_text('\n'.join(existing)+'\n')
-print('Generated 12 static pages and updated both sitemaps.')
+print('Generated 32 static pages and updated both sitemaps.')

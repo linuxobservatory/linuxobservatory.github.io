@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="En introduktion til Mesa RADV, Vulkan, Proton og AMD’s grafikdrivere.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/da/learn/radv/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Hvad er RADV i Linux-spil? | Linux Observatory">
+<meta property="og:description" content="En introduktion til Mesa RADV, Vulkan, Proton og AMD’s grafikdrivere.">
+<meta property="og:url" content="https://linuxobservatory.github.io/da/learn/radv/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-gaming under observation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hvad er RADV i Linux-spil? | Linux Observatory">
+<meta name="twitter:description" content="En introduktion til Mesa RADV, Vulkan, Proton og AMD’s grafikdrivere.">
+<title>Hvad er RADV i Linux-spil? | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Hvad er RADV i Linux-spil? | Linux Observatory", "description": "En introduktion til Mesa RADV, Vulkan, Proton og AMD’s grafikdrivere.", "url": "https://linuxobservatory.github.io/da/learn/radv/", "inLanguage": "da", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/radv/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/radv/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/radv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/radv/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/radv/">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Åbn navigation" data-nav-close="Luk navigation" class="page-learn-radv">
+<a class="skip-link" href="#main">Spring til hovedindhold</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UAFHÆNGIGE FELTOBSERVATIONER <span class="rail-slash">/</span> SPIL PÅ LINUX</span><span class="rail-right">KØBENHAVN · DREVET AF EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/da/" aria-label="Linux Observatory – forside"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hovednavigation" class="primary-nav">
+<a href="/da/start-here/">Start her</a>
+<a href="/observations/">Observationer</a>
+<a href="/methodology/">Metode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/da/learn/">Lær mere</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Se optagelser <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner YouTube i en ny fane)</span></a>
+<button class="nav-toggle" type="button" aria-label="Åbn navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobilnavigation" hidden>
+<a href="/da/start-here/">Start her</a><a href="/observations/">Observationer</a><a href="/methodology/">Metodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/da/learn/">Lær mere</a><a href="/blog/">Blog</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om</a><a href="/faq/">Ofte stillede spørgsmål</a>
+<a href="/support/">Støt</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprog"><div class="shell language-inner"><span>Sprog</span><a href="/learn/radv/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/radv/" lang="da" hreflang="da" data-language="da" aria-current="page">Dansk</a><a href="/de/learn/radv/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/radv/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/da/">FORSIDE</a><span>/</span><a href="/da/learn/">Vejledninger</a><span>/</span>GRAFIKSTACK</div><div class="eyebrow">VEJLEDNINGER / GRAFIKSTACK</div><h1>Hvad er RADV i Linux-spil?</h1><p class="lead">En introduktion til Mesa RADV, Vulkan, Proton og AMD’s grafikdrivere.</p><div class="article-byline">LINUX OBSERVATORY · <span>VEJLEDNING</span> · OPDATERET NOVEMBER 2026 · INGEN BENCHMARKDATA</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Mesa, RADV, Vulkan og Proton nævnes ofte sammen i beskrivelser af Linux-spil. Hvilken opgave løser hver af dem?</p>
+<h2 id="driver">RADV er en grafikdriver</h2>
+<p>RADV er en Vulkan-driver i brugerrum til mange AMD-grafikkort. Den er en del af open source-projektet Mesa og omsætter blandt andet spillets Vulkan-kald til kommandoer, som understøttede AMD-GPU’er kan udføre.</p>
+<p>Forestil dig, at spillet beskriver et billede. Vulkan er det fælles fagsprog, og RADV forstår sproget og kan instruere netop denne GPU. Billedet er en forenkling af API’ets rolle.</p>
+<h2 id="mesa">Hvad er Mesa så?</h2>
+<p>Mesa samler flere grafikimplementeringer og tilhørende komponenter, herunder RADV. Linux-kernen indeholder også driveren amdgpu. Opgaverne er fordelt mellem kernedriveren og driveren i brugerrum.</p>
+<p><a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">Mesas RADV-dokumentation</a> beskriver opdelingen. Driveren i brugerrum håndterer blandt andet shadere og registrering af kommandoer. Kernedriveren styrer kontakten med hardwaren og ressourcer på et lavere niveau.</p>
+<h2 id="windows">Hvordan kan et Windows-spil bruge RADV?</h2>
+<p>Mange Windows-spil bruger grafik-API’et Direct3D. Under Steams Proton kan DXVK oversætte Direct3D 9, 10 og 11 til Vulkan, mens VKD3D-Proton gør det for Direct3D 12. RADV kan derefter udføre Vulkan-kaldene på et understøttet AMD-kort.</p>
+<p>Forenklet forløb</p>
+<pre><code>Windows-spil → Proton / Wine
+→ DXVK eller VKD3D-Proton (hvis relevant)
+→ Vulkan → Mesa RADV → amdgpu / AMD-GPU</code></pre>
+<p>Spil med indbygget Vulkan kan springe Direct3D-oversættelsen over. Spil med indbygget OpenGL bruger en OpenGL-driver. Compositoren og skærmprotokollen tilføjer lag, som er udeladt her.</p>
+<h2 id="updates">Hvorfor betyder Mesa-versionen noget?</h2>
+<p>Driveropdateringer kan rette fejl, ændre ydelsen, understøtte ny hardware og omgå problemer i enkelte spil. Et spil kan derfor opføre sig anderledes med en anden Mesa-version. To videoer kan kun isolere Mesas betydning, hvis belastningen og de øvrige forhold er kontrolleret.</p>
+<p>Derfor angiver Linux Observatory softwareversioner. Spilrettelser, kerne, Proton-variant, indstillinger og driver kan alle påvirke resultatet. En præcis beskrivelse gør optagelser lettere at sammenligne og viser, hvilke forhold der faktisk var kontrolleret.</p>
+<h2 id="observe">Hvad kan du se i en optagelse?</h2>
+<p>Du kan se, om spillet starter, tegner billeder, hakker eller går ned i det beskrevne miljø. Overlayet kan vise belastning og billedtider. Driverens interne beslutninger er ikke alle synlige. En forklaring på driverniveau kræver ofte logfiler, profilering, kontrolleret gentagelse og analyse fra udviklerne.</p>
+<h2 id="sources">Læs mere hos projekterne</h2>
+<ul><li><a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">Officiel Mesa RADV-dokumentation</a></li><li><a href="https://github.com/ValveSoftware/Proton" target="_blank" rel="noopener noreferrer">Valves Proton-kildekode</a></li><li><a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK-kildekode</a></li><li><a href="https://github.com/HansKristian-Work/vkd3d-proton" target="_blank" rel="noopener noreferrer">VKD3D-Proton-kildekode</a></li></ul>
+<div class="callout"><strong>Kort fortalt</strong><p>Proton hjælper mange Windows-spil med at køre på Linux. DXVK eller VKD3D-Proton kan oversætte Direct3D til Vulkan. RADV implementerer Vulkan til understøttede AMD-GPU’er.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/da/learn/">← Alle vejledninger</a></p></article><aside class="article-aside" aria-label="På denne side"><div class="eyebrow">PÅ DENNE SIDE</div><a href="#driver">RADV er en grafikdriver</a><a href="#mesa">Hvad er Mesa så?</a><a href="#windows">Hvordan kan et Windows-spil bruge RADV?</a><a href="#updates">Hvorfor betyder Mesa-versionen noget?</a><a href="#observe">Hvad kan du se i en optagelse?</a><a href="#sources">Læs mere hos projekterne</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">OM GRUNDLAGET</div><p class="small-note">Vejledningen forklarer begreber. Illustrationerne bruger simulerede data. Kontrollerede sammenligninger og optagelser af gameplay findes særskilt.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Forsiden, Om, Start her og de fire vejledninger findes på fire sprog. Originale videotitler er på engelsk.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">OPTAGELSERNE ER EVIDENSEN.</div><h2>Se det selv.</h2><p>En enkelt kørsel dokumenterer, hvad der skete under bestemte betingelser. Se optagelsen. Undersøg målingerne på skærmen. Stil bedre spørgsmål.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Udforsk YouTube-kanalen <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner en ny fane)</span></a></div><div class="footer-links"><div><span>UDFORSK</span><a href="/da/start-here/">Ny til Linux?</a><a href="/observations/">Observationer</a><a href="/metrics/">Forstå tallene</a><a href="/extreme-resolution/">Ud over 4K</a><a href="/da/learn/">Tekniske vejledninger</a></div><div><span>PROJEKTET</span><a href="/support/">Støt testene</a><a href="/blog/">Blog</a><a href="/methodology/">Metodik</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om observatoriet</a><a href="/operator/">Operatør</a><a href="/faq/">Ofte stillede spørgsmål</a><a href="/contact/">Kontakt og kreditering</a></div></div></div><div class="shell footer-bottom"><a href="/da/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Uafhængig. Uden sponsorer. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Kreditering</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

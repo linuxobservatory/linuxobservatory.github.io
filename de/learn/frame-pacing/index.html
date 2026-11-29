@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="Ein Einstieg in FPS, Framezeiten und 1%-Lows. Wie flüssig sich ein Spiel anfühlt, hängt von mehr als dem Durchschnitt ab.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/de/learn/frame-pacing/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Warum ein Spiel auch bei 100 FPS ruckeln kann | Linux Observatory">
+<meta property="og:description" content="Ein Einstieg in FPS, Framezeiten und 1%-Lows. Wie flüssig sich ein Spiel anfühlt, hängt von mehr als dem Durchschnitt ab.">
+<meta property="og:url" content="https://linuxobservatory.github.io/de/learn/frame-pacing/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-Gaming unter Beobachtung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warum ein Spiel auch bei 100 FPS ruckeln kann | Linux Observatory">
+<meta name="twitter:description" content="Ein Einstieg in FPS, Framezeiten und 1%-Lows. Wie flüssig sich ein Spiel anfühlt, hängt von mehr als dem Durchschnitt ab.">
+<title>Warum ein Spiel auch bei 100 FPS ruckeln kann | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Warum ein Spiel auch bei 100 FPS ruckeln kann | Linux Observatory", "description": "Ein Einstieg in FPS, Framezeiten und 1%-Lows. Wie flüssig sich ein Spiel anfühlt, hängt von mehr als dem Durchschnitt ab.", "url": "https://linuxobservatory.github.io/de/learn/frame-pacing/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/frame-pacing/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/frame-pacing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Navigation öffnen" data-nav-close="Navigation schließen" class="page-learn-frame-pacing">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UNABHÄNGIGE FELDBEOBACHTUNGEN <span class="rail-slash">/</span> GAMING UNTER LINUX</span><span class="rail-right">KOPENHAGEN · BETRIEBEN VON EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/de/" aria-label="Linux Observatory – Startseite"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hauptnavigation" class="primary-nav">
+<a href="/de/start-here/">Hier starten</a>
+<a href="/observations/">Beobachtungen</a>
+<a href="/methodology/">Methode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/de/learn/">Lernen</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Aufnahmen ansehen <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet YouTube in einem neuen Tab)</span></a>
+<button class="nav-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+<a href="/de/start-here/">Hier starten</a><a href="/observations/">Beobachtungen</a><a href="/methodology/">Methodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/de/learn/">Lernen</a><a href="/blog/">Blog</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über uns</a><a href="/faq/">Häufige Fragen</a>
+<a href="/support/">Unterstützen</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprache"><div class="shell language-inner"><span>Sprache</span><a href="/learn/frame-pacing/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/frame-pacing/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/frame-pacing/" lang="de" hreflang="de" data-language="de" aria-current="page">Deutsch</a><a href="/zh-hans/learn/frame-pacing/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/de/">STARTSEITE</a><span>/</span><a href="/de/learn/">Praxisleitfäden</a><span>/</span>BILDRHYTHMUS</div><div class="eyebrow">PRAXISLEITFÄDEN / BILDRHYTHMUS</div><h1>Warum ein Spiel auch bei 100 FPS ruckeln kann</h1><p class="lead">Ein Einstieg in FPS, Framezeiten und 1%-Lows. Wie flüssig sich ein Spiel anfühlt, hängt von mehr als dem Durchschnitt ab.</p><div class="article-byline">LINUX OBSERVATORY · <span>LEITFADEN</span> · STAND NOVEMBER 2026 · OHNE BENCHMARKDATEN</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Der Zähler zeigt beeindruckende 100 FPS. Trotzdem stockt das Bild, sobald du die Kamera drehst. Wie passt das zusammen?</p>
+<h2 id="fps">FPS ist ein Durchschnitt</h2>
+<p>Ein Spiel erzeugt einzelne Bilder, die der Bildschirm nacheinander anzeigt. FPS bedeutet Bilder pro Sekunde. 100 FPS entsprechen im Messzeitraum ungefähr hundert Bildern je Sekunde. Die Abstände zwischen ihnen können trotzdem schwanken.</p>
+<p>Stell dir zwei Trommler vor, die in einer Minute je sechzig Schläge spielen. Einer hält den Takt, der andere pausiert und holt dann auf. Die Zahl ist gleich, der Rhythmus verschieden. Genau darum geht es beim Frame Pacing.</p>
+<h2 id="frame-time">Framezeiten zeigen den Rhythmus</h2>
+<p>Die Framezeit wird meist in Millisekunden angegeben. Bei gleichmäßigen 60 FPS sind es rund 16,7 ms pro Bild (1.000 ÷ 60), bei gleichmäßigen 100 FPS genau 10 ms.</p>
+<p>Die Last ändert sich von Bild zu Bild. Ein Gebiet lädt, ein Shader wird kompiliert, die CPU rechnet länger, der Treiber stockt oder bei der Bildausgabe entsteht eine Verzögerung. Die Spitze kann noch im Graphen stehen, wenn sich die mittlere Bildrate schon erholt hat.</p>
+<figure class="figure"><svg viewBox="0 0 700 265" role="img" aria-label="Simulierte Framezeiten. Hohe Ausschläge stehen für einzelne lange Frames."><rect width="700" height="265" fill="#13191b"/><g stroke="#3b4748" stroke-width="1"><path d="M35 38 H675 M35 81 H675 M35 124 H675 M35 167 H675 M35 210 H675"/></g><g font-family="Arial,sans-serif" font-size="13" fill="#c9d1ce"><text x="36" y="26">Zwei Verläufe mit ähnlichem Mittelwert</text><text x="35" y="235">Gleichmäßigere Bildfolge</text><text x="365" y="235">Ungleichmäßige Bildfolge</text></g><path d="M35 155 L55 159 L75 154 L95 157 L115 154 L135 160 L155 153 L175 156 L195 158 L215 154 L235 157 L255 154 L275 160 L295 155 L315 159" stroke="#9ee0c0" stroke-width="3" fill="none"/><path d="M365 155 L385 159 L405 154 L425 48 L445 154 L465 159 L485 155 L505 51 L525 156 L545 160 L565 158 L585 55 L605 158 L625 155 L645 160 L665 158" stroke="#ff727d" stroke-width="3" fill="none"/></svg><figcaption>Simulierte Framezeiten. Hohe Ausschläge stehen für einzelne lange Frames.</figcaption></figure>
+<p>Suche nach Spitzen und schau, was in dem Moment im Spiel geschah. Das liefert einen Ansatzpunkt. Die Kurve allein erklärt die Ursache nicht.</p>
+<h2 id="lows">Was bedeutet „1% Low“?</h2>
+<p>Das 1% Low beschreibt den langsameren Teil der Leistung. Manche Werkzeuge nutzen Framezeit-Perzentile, andere mitteln das langsamste Prozent der Frames und rechnen das Ergebnis in FPS um. Achte beim Vergleich verschiedener Quellen auf die Methode.</p>
+<p>Die Frage dahinter lautet: Wie schlecht läuft es in den langsamen Momenten? Eine Zahl zeigt weder Zeitpunkt noch Häufung noch Ursache der Ruckler. Für Details sind die einzelnen Framezeiten aussagekräftiger.</p>
+<h2 id="diagnose">Was solltest du bei Rucklern prüfen?</h2>
+<ol><li>Achte auf das Muster. Gibt es eine einzelne Spitze, regelmäßige Ruckler oder dauernde Schwankungen?</li><li>Beobachte den Moment. Wurde etwas geladen, die Kamera gedreht, ein Menü geöffnet oder eine aufwendige Szene dargestellt?</li><li>Notiere Spielversion, Grafikeinstellungen, Auflösung, Treiber, Proton-Version und Overlay-Konfiguration.</li><li>Prüfe, ob die Messung das Verhalten beeinflusst. Messwerkzeuge können zusätzliche Last oder Fehler verursachen.</li><li>Eine Spitze allein belegt keinen Defekt an GPU, Shader-Compiler, Proton oder Linux.</li></ol>
+<p>In den durchgehenden Aufnahmen von Linux Observatory kannst du die Spielsituation direkt mit den eingeblendeten Werten vergleichen. Ein Durchschnitt allein bietet diesen Kontext nicht.</p>
+<h2 id="sources">Zum Weiterlesen</h2>
+<p>MangoHud kann Framezeiten anzeigen und protokollieren. Optionen dafür erklärt die <a href="https://github.com/flightlessmango/MangoHud" target="_blank" rel="noopener noreferrer">MangoHud-Dokumentation</a>. DXVK hat eigene Überwachungsfunktionen und reagiert je nach Arbeitslast unterschiedlich. Einzelheiten stehen in der <a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK-Dokumentation</a>.</p>
+<div class="callout"><strong>Kurz gesagt</strong><p>FPS beantwortet „Wie viele?“, die Framezeit hilft bei „Wie gleichmäßig?“. Das Warum erklärt keine der beiden Zahlen allein.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/de/learn/">← Alle Leitfäden</a></p></article><aside class="article-aside" aria-label="Auf dieser Seite"><div class="eyebrow">AUF DIESER SEITE</div><a href="#fps">FPS ist ein Durchschnitt</a><a href="#frame-time">Framezeiten zeigen den Rhythmus</a><a href="#lows">Was bedeutet „1% Low“?</a><a href="#diagnose">Was solltest du bei Rucklern prüfen?</a><a href="#sources">Zum Weiterlesen</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">EINORDNUNG</div><p class="small-note">Dieser Leitfaden erklärt Begriffe. Abbildungen verwenden synthetische Daten. Kontrollierte Vergleiche und Spielaufnahmen sind gesonderte Inhalte.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Startseite, Projektvorstellung, Einstieg und die vier Leitfäden sind in vier Sprachen verfügbar. Die Originaltitel der Videos sind auf Englisch.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">DIE AUFNAHMEN SIND DIE EVIDENZ.</div><h2>Sieh es dir selbst an.</h2><p>Ein einzelner Durchlauf dokumentiert, was unter bestimmten Bedingungen passiert ist. Sieh dir die Aufnahme an. Prüfe die Bildschirmwerte. Stelle bessere Fragen.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Den YouTube-Kanal entdecken <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet einen neuen Tab)</span></a></div><div class="footer-links"><div><span>ENTDECKEN</span><a href="/de/start-here/">Neu bei Linux?</a><a href="/observations/">Beobachtungen</a><a href="/metrics/">Die Zahlen verstehen</a><a href="/extreme-resolution/">Über 4K hinaus</a><a href="/de/learn/">Technische Leitfäden</a></div><div><span>DAS PROJEKT</span><a href="/support/">Die Tests unterstützen</a><a href="/blog/">Blog</a><a href="/methodology/">Methodik</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über das Observatorium</a><a href="/operator/">Betreiber</a><a href="/faq/">Häufige Fragen</a><a href="/contact/">Kontakt und Namensnennung</a></div></div></div><div class="shell footer-bottom"><a href="/de/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Unabhängig. Ohne Sponsoren. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Namensnennung</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

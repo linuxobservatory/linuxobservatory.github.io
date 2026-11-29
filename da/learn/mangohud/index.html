@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="Forstå FPS, billedtid, GPU-belastning og VRAM i en Linux-spiloptagelse, og lær, hvor langt tallene rækker.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/da/learn/mangohud/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Sådan læser du MangoHud | Linux Observatory">
+<meta property="og:description" content="Forstå FPS, billedtid, GPU-belastning og VRAM i en Linux-spiloptagelse, og lær, hvor langt tallene rækker.">
+<meta property="og:url" content="https://linuxobservatory.github.io/da/learn/mangohud/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-gaming under observation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sådan læser du MangoHud | Linux Observatory">
+<meta name="twitter:description" content="Forstå FPS, billedtid, GPU-belastning og VRAM i en Linux-spiloptagelse, og lær, hvor langt tallene rækker.">
+<title>Sådan læser du MangoHud | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Sådan læser du MangoHud | Linux Observatory", "description": "Forstå FPS, billedtid, GPU-belastning og VRAM i en Linux-spiloptagelse, og lær, hvor langt tallene rækker.", "url": "https://linuxobservatory.github.io/da/learn/mangohud/", "inLanguage": "da", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/mangohud/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/mangohud/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/mangohud/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/mangohud/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/mangohud/">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Åbn navigation" data-nav-close="Luk navigation" class="page-learn-mangohud">
+<a class="skip-link" href="#main">Spring til hovedindhold</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UAFHÆNGIGE FELTOBSERVATIONER <span class="rail-slash">/</span> SPIL PÅ LINUX</span><span class="rail-right">KØBENHAVN · DREVET AF EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/da/" aria-label="Linux Observatory – forside"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hovednavigation" class="primary-nav">
+<a href="/da/start-here/">Start her</a>
+<a href="/observations/">Observationer</a>
+<a href="/methodology/">Metode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/da/learn/">Lær mere</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Se optagelser <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner YouTube i en ny fane)</span></a>
+<button class="nav-toggle" type="button" aria-label="Åbn navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobilnavigation" hidden>
+<a href="/da/start-here/">Start her</a><a href="/observations/">Observationer</a><a href="/methodology/">Metodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/da/learn/">Lær mere</a><a href="/blog/">Blog</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om</a><a href="/faq/">Ofte stillede spørgsmål</a>
+<a href="/support/">Støt</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprog"><div class="shell language-inner"><span>Sprog</span><a href="/learn/mangohud/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/mangohud/" lang="da" hreflang="da" data-language="da" aria-current="page">Dansk</a><a href="/de/learn/mangohud/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/mangohud/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/da/">FORSIDE</a><span>/</span><a href="/da/learn/">Vejledninger</a><span>/</span>MÅLETEKNIK</div><div class="eyebrow">VEJLEDNINGER / MÅLETEKNIK</div><h1>Sådan læser du MangoHud</h1><p class="lead">Forstå FPS, billedtid, GPU-belastning og VRAM i en Linux-spiloptagelse, og lær, hvor langt tallene rækker.</p><div class="article-byline">LINUX OBSERVATORY · <span>VEJLEDNING</span> · OPDATERET NOVEMBER 2026 · INGEN BENCHMARKDATA</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Spillet fylder skærmen. I hjørnet står der FPS, GPU, CPU, VRAM og millisekunder. Tallene giver et hurtigt indblik i, hvad computeren laver.</p>
+<h2 id="what">Hvad er MangoHud?</h2>
+<p>MangoHud er et open source-overlay til understøttede Vulkan- og OpenGL-programmer. Det viser blandt andet billedfrekvens, billedtider, ressourceforbrug og temperaturer og kan konfigureres til at logge målinger. Sensorudvalg og præcision afhænger af hardware, driver, spillets grafik-API og systemets opsætning.</p>
+<p>I optagelserne kan du sammenholde billedet med målingerne. Hakker spillet, ændrer billedtiden sig så? Stiger ressourceforbruget, når opløsningen øges?</p>
+<h2 id="reading">Læs målingerne i denne rækkefølge</h2>
+<ol><li>FPS viser, hvor hurtigt spillet producerer billeder over et tidsrum. Det giver et overblik, men siger kun lidt om ujævn bevægelse.</li><li>Billedtid viser tiden for et billede. En spids kan hjælpe dig med at finde en usædvanlig forsinkelse.</li><li>GPU-belastning anslår grafikmotorens aktivitet. En høj procentdel viser ikke, hvilken opgave der tager tid.</li><li>VRAM viser en opgørelse over grafikhukommelsen. Tildelt, reserveret og faktisk brugt hukommelse kan være forskellige størrelser.</li><li>CPU og RAM fortæller om resten af systemet, når flaskehalsen også kan ligge uden for grafikkortet.</li></ol>
+<figure class="figure"><svg viewBox="0 0 700 330" role="img" aria-label="Simuleret overlay til undervisning. Tekst og værdier er eksempler. MangoHuds faktiske udseende afhænger af opsætningen."><rect width="700" height="330" fill="#0d1214"/><rect x="27" y="26" width="330" height="270" rx="7" fill="#172123" stroke="#57716a"/><g font-family="monospace" fill="#e6eae7"><text x="47" y="54" font-size="14" fill="#ff8990">SIMULERET EKSEMPEL</text><text x="47" y="105" font-size="44" font-weight="700">84 FPS</text><text x="47" y="139" font-size="16">Billedtid  11,9 ms</text><text x="47" y="168" font-size="16">GPU-belastning  92 %</text><text x="47" y="197" font-size="16">Tildelt VRAM  9,1 GiB</text><text x="47" y="226" font-size="16">CPU-forbrug  38 %</text><text x="47" y="260" font-size="11" fill="#a8b6b0">Illustrative tal</text></g><g font-family="Arial,sans-serif" font-size="16" fill="#e7efea"><text x="390" y="99">1. Billeder pr. sekund</text><text x="390" y="138">2. Tid mellem billeder</text><text x="390" y="177">3. Anslået GPU-belastning</text><text x="390" y="216">4. Opgjort hukommelse</text><text x="390" y="255">5. Processoraktivitet</text></g><g stroke="#ff8990" stroke-width="1.5"><path d="M335 91 L380 91 M335 130 L380 130 M335 169 L380 169 M335 208 L380 208 M335 247 L380 247"/></g></svg><figcaption>Simuleret overlay til undervisning. Tekst og værdier er eksempler. MangoHuds faktiske udseende afhænger af opsætningen.</figcaption></figure>
+<h2 id="interpret">Hvad kan målingerne bevise?</h2>
+<p>En GPU på 99 % har sandsynligvis travlt. Det betyder ikke, at alle forsinkelser skyldes GPU’en. En spids i billedtiden kan opstå ved shaderkompilering, ventetid på data eller af andre grunde. Et højt VRAM-tal beviser heller ikke, at den fysiske hukommelse er opbrugt.</p>
+<p>Sensorerne aflæses med forskellige intervaller. En stikprøve af CPU- eller GPU-belastning måler noget andet end tiden for hvert billede. Tallene kan også være udglattet eller opdateres på forskellige tidspunkter.</p>
+<h2 id="example">Sådan undersøger du en optagelse</h2>
+<p>Se først spillet uden at læse alle tallene. Vælg derefter en kameravending, en indlæsning eller en byge af effekter, og afspil øjeblikket igen. Hakkede billedet? Hvad viste billedtidsgrafen? Kender du indstillinger og opløsning? Gentager det sig?</p>
+<p>»Jeg så et hak, men kender ikke årsagen« er en rimelig konklusion. Den giver næste forsøg et konkret fokus.</p>
+<h2 id="tools">MangoHud og andre måleværktøjer</h2>
+<p>Linux Observatory bruger også Gallium_HUD, når det passer til opgaven. Understøttede API’er, tællere, samplingsintervaller og ekstra belastning varierer. Tjek definitioner og målemetoder, før du sammenligner to overlays direkte.</p>
+<p>Se <a href="https://github.com/flightlessmango/MangoHud" target="_blank" rel="noopener noreferrer">dokumentationen til MangoHud</a> for indstillinger, måleværdier, logning af billedtider og platformspecifikke begrænsninger. I en optagelse er den faktiske aflæsning kilden til et måleresultat.</p>
+<div class="callout"><strong>Kort fortalt</strong><p>Overlayet viser målingerne, mens spilbilledet viser situationen. Sammen fortæller de mere end et enkelt skærmbillede med et FPS-tal.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/da/learn/">← Alle vejledninger</a></p></article><aside class="article-aside" aria-label="På denne side"><div class="eyebrow">PÅ DENNE SIDE</div><a href="#what">Hvad er MangoHud?</a><a href="#reading">Læs målingerne i denne rækkefølge</a><a href="#interpret">Hvad kan målingerne bevise?</a><a href="#example">Sådan undersøger du en optagelse</a><a href="#tools">MangoHud og andre måleværktøjer</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">OM GRUNDLAGET</div><p class="small-note">Vejledningen forklarer begreber. Illustrationerne bruger simulerede data. Kontrollerede sammenligninger og optagelser af gameplay findes særskilt.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Forsiden, Om, Start her og de fire vejledninger findes på fire sprog. Originale videotitler er på engelsk.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">OPTAGELSERNE ER EVIDENSEN.</div><h2>Se det selv.</h2><p>En enkelt kørsel dokumenterer, hvad der skete under bestemte betingelser. Se optagelsen. Undersøg målingerne på skærmen. Stil bedre spørgsmål.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Udforsk YouTube-kanalen <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner en ny fane)</span></a></div><div class="footer-links"><div><span>UDFORSK</span><a href="/da/start-here/">Ny til Linux?</a><a href="/observations/">Observationer</a><a href="/metrics/">Forstå tallene</a><a href="/extreme-resolution/">Ud over 4K</a><a href="/da/learn/">Tekniske vejledninger</a></div><div><span>PROJEKTET</span><a href="/support/">Støt testene</a><a href="/blog/">Blog</a><a href="/methodology/">Metodik</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om observatoriet</a><a href="/operator/">Operatør</a><a href="/faq/">Ofte stillede spørgsmål</a><a href="/contact/">Kontakt og kreditering</a></div></div></div><div class="shell footer-bottom"><a href="/da/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Uafhængig. Uden sponsorer. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Kreditering</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/zh-hans/learn/radv/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Linux 游戏中的 RADV 是什么？ | Linux Observatory">
+<meta property="og:description" content="用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。">
+<meta property="og:url" content="https://linuxobservatory.github.io/zh-hans/learn/radv/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory：观察 Linux 游戏表现">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux 游戏中的 RADV 是什么？ | Linux Observatory">
+<meta name="twitter:description" content="用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。">
+<title>Linux 游戏中的 RADV 是什么？ | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Linux 游戏中的 RADV 是什么？ | Linux Observatory", "description": "用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。", "url": "https://linuxobservatory.github.io/zh-hans/learn/radv/", "inLanguage": "zh-Hans", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/radv/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/radv/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/radv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/radv/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/radv/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="打开导航" data-nav-close="关闭导航" class="page-learn-radv">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> 独立实地观察 <span class="rail-slash">/</span> LINUX 游戏</span><span class="rail-right">哥本哈根 · 由 EDIZ INIZIEL 运营</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/zh-hans/" aria-label="Linux Observatory 首页"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="主导航" class="primary-nav">
+<a href="/zh-hans/start-here/">从这里开始</a>
+<a href="/observations/">观察记录</a>
+<a href="/methodology/">方法</a>
+<a href="/graphics-stack/">图形栈</a>
+<a href="/zh-hans/learn/">学习</a>
+<a href="/blog/">博客</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">观看实况 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开 YouTube）</span></a>
+<button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
+<a href="/zh-hans/start-here/">从这里开始</a><a href="/observations/">观察记录</a><a href="/methodology/">方法论</a><a href="/graphics-stack/">图形栈</a><a href="/zh-hans/learn/">学习</a><a href="/blog/">博客</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于</a><a href="/faq/">常见问题</a>
+<a href="/support/">支持</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="语言"><div class="shell language-inner"><span>语言</span><a href="/learn/radv/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/radv/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/radv/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/radv/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans" aria-current="page">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/zh-hans/">首页</a><span>/</span><a href="/zh-hans/learn/">技术指南</a><span>/</span>图形栈</div><div class="eyebrow">技术指南 / 图形栈</div><h1>Linux 游戏中的 RADV 是什么？</h1><p class="lead">用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。</p><div class="article-byline">LINUX OBSERVATORY · <span>技术指南</span> · 2026 年 11 月更新 · 未使用基准测试数据</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Linux 游戏视频简介里常常同时出现 Mesa、RADV、Vulkan 和 Proton。它们各自做什么？</p>
+<h2 id="driver">RADV 是一款图形驱动</h2>
+<p>RADV 是面向多款 AMD 显卡的用户态 Vulkan 驱动，属于开源的 Mesa 图形项目。它的一项职责是把游戏发出的 Vulkan 请求转化为受支持的 AMD 硬件能执行的命令。</p>
+<p>可以把游戏想成一个描述画面的人。Vulkan 是共用的技术语言，而 RADV 懂这种语言，也知道怎样指挥特定的 GPU。这是帮助理解的比喻，并非对 API 边界的精确定义。</p>
+<h2 id="mesa">那么 Mesa 是什么？</h2>
+<p>Mesa 是多种图形实现及相关组件的集合，RADV 是其中之一。Linux 内核里还有一个 amdgpu 驱动，内核态和用户态驱动各有分工。</p>
+<p><a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">Mesa 的 RADV 文档</a>介绍了这种分工。用户态驱动处理着色器、命令录制等与硬件有关的图形工作，内核驱动管理更底层的交互和资源。</p>
+<h2 id="windows">Windows 游戏如何使用 RADV？</h2>
+<p>很多 Windows 游戏使用 Direct3D 图形 API。在 Steam 的 Proton 环境下，DXVK 可将 Direct3D 9、10、11 的请求翻译成 Vulkan，Direct3D 12 则由 VKD3D-Proton 处理。随后 RADV 为受支持的 AMD 显卡实现这些 Vulkan 请求。</p>
+<p>大致路径如下</p>
+<pre><code>Windows 游戏 → Proton / Wine
+→ DXVK 或 VKD3D-Proton（如适用）
+→ Vulkan → Mesa RADV → amdgpu / AMD GPU</code></pre>
+<p>原生 Vulkan 游戏可以跳过 Direct3D 翻译组件。原生 OpenGL 游戏使用 OpenGL 驱动。合成器和显示协议还会引入这张简图省略的其他层。</p>
+<h2 id="updates">为什么要关注 Mesa 版本？</h2>
+<p>驱动更新可能修复错误、改变性能、支持新硬件，或为某个应用加入变通处理。因此换一版 Mesa 后，游戏行为可能不同。若未控制工作负载和其他条件，仅凭两段录像之间的差别，无法断定变化只由 Mesa 引起。</p>
+<p>因此 Linux Observatory 会记录软件版本。游戏补丁、内核更新、Proton 变体、设置和驱动都可能影响结果。明确说明录像条件，便于比较，也能避免把一般观察误当成受控实验。</p>
+<h2 id="observe">录像能让你观察到什么？</h2>
+<p>录像能展示游戏在记录的环境下是否启动、渲染、卡顿或失败，浮层能显示负载和计时。但从外部看不到驱动的每个内部决策。判断驱动层面的原因往往需要日志、性能剖析、受控复现以及维护者的分析。</p>
+<h2 id="sources">项目资料</h2>
+<ul><li><a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">Mesa RADV 官方文档</a></li><li><a href="https://github.com/ValveSoftware/Proton" target="_blank" rel="noopener noreferrer">Valve 的 Proton 仓库</a></li><li><a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK 仓库</a></li><li><a href="https://github.com/HansKristian-Work/vkd3d-proton" target="_blank" rel="noopener noreferrer">VKD3D-Proton 仓库</a></li></ul>
+<div class="callout"><strong>要点</strong><p>Proton 帮助许多 Windows 游戏在 Linux 上运行。DXVK 或 VKD3D-Proton 可将 Direct3D 翻译成 Vulkan，RADV 则为受支持的 AMD GPU 实现 Vulkan。</p></div><p style="margin-top:38px"><a class="arrow-link" href="/zh-hans/learn/">← 返回指南目录</a></p></article><aside class="article-aside" aria-label="本页内容"><div class="eyebrow">本页内容</div><a href="#driver">RADV 是一款图形驱动</a><a href="#mesa">那么 Mesa 是什么？</a><a href="#windows">Windows 游戏如何使用 RADV？</a><a href="#updates">为什么要关注 Mesa 版本？</a><a href="#observe">录像能让你观察到什么？</a><a href="#sources">项目资料</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">资料性质</div><p class="small-note">本文用于解释概念，不是受控对比或游戏实测记录。示意图使用模拟数据。</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>首页、关于、入门和四篇技术指南均提供四种语言。视频原标题为英文。</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">录像就是证据。</div><h2>亲自看看。</h2><p>一次运行记录了特定条件下发生的情况。观看录像，查看屏幕指标，提出更好的问题。</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">探索 YouTube 频道 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开）</span></a></div><div class="footer-links"><div><span>探索</span><a href="/zh-hans/start-here/">刚接触 Linux？</a><a href="/observations/">观察记录</a><a href="/metrics/">理解数值</a><a href="/extreme-resolution/">超越 4K</a><a href="/zh-hans/learn/">技术指南</a></div><div><span>项目</span><a href="/support/">支持测试</a><a href="/blog/">博客</a><a href="/methodology/">方法论</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于观测站</a><a href="/operator/">运营者</a><a href="/faq/">常见问题</a><a href="/contact/">联系与署名</a></div></div></div><div class="shell footer-bottom"><a href="/zh-hans/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>独立。无赞助。Ediz Iniziel。</span><span>© 2026 Linux Observatory · <a href="/contact/">署名</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

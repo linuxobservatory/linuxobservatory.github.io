@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="En introduktion til FPS, billedtider og 1 % low, og til hvorfor gennemsnittet kun fortæller en del af historien.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/da/learn/frame-pacing/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Hvorfor kan et spil hakke ved 100 FPS? | Linux Observatory">
+<meta property="og:description" content="En introduktion til FPS, billedtider og 1 % low, og til hvorfor gennemsnittet kun fortæller en del af historien.">
+<meta property="og:url" content="https://linuxobservatory.github.io/da/learn/frame-pacing/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-gaming under observation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hvorfor kan et spil hakke ved 100 FPS? | Linux Observatory">
+<meta name="twitter:description" content="En introduktion til FPS, billedtider og 1 % low, og til hvorfor gennemsnittet kun fortæller en del af historien.">
+<title>Hvorfor kan et spil hakke ved 100 FPS? | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Hvorfor kan et spil hakke ved 100 FPS? | Linux Observatory", "description": "En introduktion til FPS, billedtider og 1 % low, og til hvorfor gennemsnittet kun fortæller en del af historien.", "url": "https://linuxobservatory.github.io/da/learn/frame-pacing/", "inLanguage": "da", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/frame-pacing/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/frame-pacing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/frame-pacing/">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Åbn navigation" data-nav-close="Luk navigation" class="page-learn-frame-pacing">
+<a class="skip-link" href="#main">Spring til hovedindhold</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UAFHÆNGIGE FELTOBSERVATIONER <span class="rail-slash">/</span> SPIL PÅ LINUX</span><span class="rail-right">KØBENHAVN · DREVET AF EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/da/" aria-label="Linux Observatory – forside"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hovednavigation" class="primary-nav">
+<a href="/da/start-here/">Start her</a>
+<a href="/observations/">Observationer</a>
+<a href="/methodology/">Metode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/da/learn/">Lær mere</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Se optagelser <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner YouTube i en ny fane)</span></a>
+<button class="nav-toggle" type="button" aria-label="Åbn navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobilnavigation" hidden>
+<a href="/da/start-here/">Start her</a><a href="/observations/">Observationer</a><a href="/methodology/">Metodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/da/learn/">Lær mere</a><a href="/blog/">Blog</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om</a><a href="/faq/">Ofte stillede spørgsmål</a>
+<a href="/support/">Støt</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprog"><div class="shell language-inner"><span>Sprog</span><a href="/learn/frame-pacing/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/frame-pacing/" lang="da" hreflang="da" data-language="da" aria-current="page">Dansk</a><a href="/de/learn/frame-pacing/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/frame-pacing/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/da/">FORSIDE</a><span>/</span><a href="/da/learn/">Vejledninger</a><span>/</span>BILLEDRYTME</div><div class="eyebrow">VEJLEDNINGER / BILLEDRYTME</div><h1>Hvorfor kan et spil hakke ved 100 FPS?</h1><p class="lead">En introduktion til FPS, billedtider og 1 % low, og til hvorfor gennemsnittet kun fortæller en del af historien.</p><div class="article-byline">LINUX OBSERVATORY · <span>VEJLEDNING</span> · OPDATERET NOVEMBER 2026 · INGEN BENCHMARKDATA</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Tælleren viser imponerende 100 FPS. Alligevel hopper billedet, når du drejer kameraet. Hvordan hænger det sammen?</p>
+<h2 id="fps">FPS er et gennemsnit</h2>
+<p>Et spil skaber en række enkeltbilleder, som skærmen viser efter hinanden. FPS betyder billeder pr. sekund. Ved 100 FPS produceres omtrent hundrede billeder i sekundet over måleperioden. Afstanden mellem billederne kan stadig variere.</p>
+<p>Forestil dig to trommeslagere, der hver slår 60 slag på et minut. Den ene holder takten. Den anden holder pause og indhenter de manglende slag. Antallet er ens, rytmen forskellig. Sådan kan du tænke på frame pacing.</p>
+<h2 id="frame-time">Billedtiden viser rytmen</h2>
+<p>Billedtiden angives normalt i millisekunder. Ved helt jævne 60 FPS er intervallet cirka 16,7 ms pr. billede (1.000 ÷ 60). Ved jævne 100 FPS er det 10 ms.</p>
+<p>Belastningen ændrer sig undervejs. Spillet indlæser et område, kompilerer en shader, venter på CPU’en eller grafikdriveren, eller et billede bliver forsinket på vej til skærmen. En spids kan stadig ses på grafen, efter at gennemsnittet er normalt igen.</p>
+<figure class="figure"><svg viewBox="0 0 700 265" role="img" aria-label="Simulerede billedtider. Høje spidser angiver enkelte lange billeder."><rect width="700" height="265" fill="#13191b"/><g stroke="#3b4748" stroke-width="1"><path d="M35 38 H675 M35 81 H675 M35 124 H675 M35 167 H675 M35 210 H675"/></g><g font-family="Arial,sans-serif" font-size="13" fill="#c9d1ce"><text x="36" y="26">To mønstre med lignende gennemsnit</text><text x="35" y="235">Mere jævn billedrytme</text><text x="365" y="235">Ujævn billedrytme</text></g><path d="M35 155 L55 159 L75 154 L95 157 L115 154 L135 160 L155 153 L175 156 L195 158 L215 154 L235 157 L255 154 L275 160 L295 155 L315 159" stroke="#9ee0c0" stroke-width="3" fill="none"/><path d="M365 155 L385 159 L405 154 L425 48 L445 154 L465 159 L485 155 L505 51 L525 156 L545 160 L565 158 L585 55 L605 158 L625 155 L645 160 L665 158" stroke="#ff727d" stroke-width="3" fill="none"/></svg><figcaption>Simulerede billedtider. Høje spidser angiver enkelte lange billeder.</figcaption></figure>
+<p>Find spidserne, og se, hvad der skete i spillet netop dér. Det giver et sted at undersøge, men grafen alene identificerer ikke årsagen.</p>
+<h2 id="lows">Hvad betyder 1 % low?</h2>
+<p>1 % low beskriver den langsomme ende af ydelsen. Beregningen varierer. Nogle værktøjer bruger en percentil af billedtiderne, andre tager gennemsnittet for den langsomste procent af billederne og omregner til FPS. Tjek metoden, når du sammenligner kilder.</p>
+<p>Spørgsmålet er: Hvor slemt bliver det i de langsomme øjeblikke? Ét tal viser dog hverken hvornår hakkene kom, om de lå i klynger, eller hvad der forårsagede dem. Til det er rå billedtider mere oplysende.</p>
+<h2 id="diagnose">Hvad bør du undersøge ved hak?</h2>
+<ol><li>Se på mønstret. Er der én spids, regelmæssige hak eller vedvarende ujævnhed?</li><li>Se på øjeblikket. Indlæste spillet noget, drejede du kameraet, åbnede du en menu, eller var scenen krævende?</li><li>Notér spilversion, grafikindstillinger, opløsning, driver, Proton-version og overlayets opsætning.</li><li>Undersøg, om selve målingen påvirker spillet. Værktøjer kan belaste systemet eller introducere fejl.</li><li>En spids beviser ikke en fejl i GPU’en, shaderkompileren, Proton eller Linux.</li></ol>
+<p>I Linux Observatorys sammenhængende optagelser kan du se spilsituationen og læse tallene på samme tidspunkt. Et gennemsnit alene giver ikke den mulighed.</p>
+<h2 id="sources">Læs videre</h2>
+<p>MangoHud kan vise og logge billedtider. Se <a href="https://github.com/flightlessmango/MangoHud" target="_blank" rel="noopener noreferrer">MangoHuds dokumentation</a> for visning og logning. DXVK har egne muligheder for overvågning, og adfærden afhænger af belastningen. Se <a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK-projektets dokumentation</a>.</p>
+<div class="callout"><strong>Kort fortalt</strong><p>FPS svarer på »hvor mange?«. Billedtiden hjælper med »hvor jævnt?«. Ingen af dem forklarer alene hvorfor.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/da/learn/">← Alle vejledninger</a></p></article><aside class="article-aside" aria-label="På denne side"><div class="eyebrow">PÅ DENNE SIDE</div><a href="#fps">FPS er et gennemsnit</a><a href="#frame-time">Billedtiden viser rytmen</a><a href="#lows">Hvad betyder 1 % low?</a><a href="#diagnose">Hvad bør du undersøge ved hak?</a><a href="#sources">Læs videre</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">OM GRUNDLAGET</div><p class="small-note">Vejledningen forklarer begreber. Illustrationerne bruger simulerede data. Kontrollerede sammenligninger og optagelser af gameplay findes særskilt.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Forsiden, Om, Start her og de fire vejledninger findes på fire sprog. Originale videotitler er på engelsk.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">OPTAGELSERNE ER EVIDENSEN.</div><h2>Se det selv.</h2><p>En enkelt kørsel dokumenterer, hvad der skete under bestemte betingelser. Se optagelsen. Undersøg målingerne på skærmen. Stil bedre spørgsmål.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Udforsk YouTube-kanalen <span aria-hidden="true">↗</span><span class="visually-hidden"> (åbner en ny fane)</span></a></div><div class="footer-links"><div><span>UDFORSK</span><a href="/da/start-here/">Ny til Linux?</a><a href="/observations/">Observationer</a><a href="/metrics/">Forstå tallene</a><a href="/extreme-resolution/">Ud over 4K</a><a href="/da/learn/">Tekniske vejledninger</a></div><div><span>PROJEKTET</span><a href="/support/">Støt testene</a><a href="/blog/">Blog</a><a href="/methodology/">Metodik</a><a href="/test-environment/">Testmiljø</a><a href="/da/about/">Om observatoriet</a><a href="/operator/">Operatør</a><a href="/faq/">Ofte stillede spørgsmål</a><a href="/contact/">Kontakt og kreditering</a></div></div></div><div class="shell footer-bottom"><a href="/da/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Uafhængig. Uden sponsorer. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Kreditering</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

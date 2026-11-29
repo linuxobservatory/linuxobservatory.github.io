@@ -61,10 +61,25 @@ layout: null
   <url><loc>https://linuxobservatory.github.io/da/</loc></url>
   <url><loc>https://linuxobservatory.github.io/da/about/</loc></url>
   <url><loc>https://linuxobservatory.github.io/da/start-here/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/da/learn/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/da/learn/frame-pacing/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/da/learn/mangohud/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/da/learn/radv/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/da/learn/extreme-resolution/</loc></url>
   <url><loc>https://linuxobservatory.github.io/de/</loc></url>
   <url><loc>https://linuxobservatory.github.io/de/about/</loc></url>
   <url><loc>https://linuxobservatory.github.io/de/start-here/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/de/learn/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/de/learn/frame-pacing/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/de/learn/mangohud/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/de/learn/radv/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/de/learn/extreme-resolution/</loc></url>
   <url><loc>https://linuxobservatory.github.io/zh-hans/</loc></url>
   <url><loc>https://linuxobservatory.github.io/zh-hans/about/</loc></url>
   <url><loc>https://linuxobservatory.github.io/zh-hans/start-here/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/zh-hans/learn/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/zh-hans/learn/frame-pacing/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/zh-hans/learn/mangohud/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/zh-hans/learn/radv/</loc></url>
+  <url><loc>https://linuxobservatory.github.io/zh-hans/learn/extreme-resolution/</loc></url>
 <!-- i18n:end --></urlset>

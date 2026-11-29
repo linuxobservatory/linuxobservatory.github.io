@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="Mesa RADV, Vulkan, Proton und der Aufbau der AMD-Grafiktreiber verständlich erklärt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/de/learn/radv/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Was ist RADV beim Spielen unter Linux? | Linux Observatory">
+<meta property="og:description" content="Mesa RADV, Vulkan, Proton und der Aufbau der AMD-Grafiktreiber verständlich erklärt.">
+<meta property="og:url" content="https://linuxobservatory.github.io/de/learn/radv/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-Gaming unter Beobachtung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Was ist RADV beim Spielen unter Linux? | Linux Observatory">
+<meta name="twitter:description" content="Mesa RADV, Vulkan, Proton und der Aufbau der AMD-Grafiktreiber verständlich erklärt.">
+<title>Was ist RADV beim Spielen unter Linux? | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Was ist RADV beim Spielen unter Linux? | Linux Observatory", "description": "Mesa RADV, Vulkan, Proton und der Aufbau der AMD-Grafiktreiber verständlich erklärt.", "url": "https://linuxobservatory.github.io/de/learn/radv/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/radv/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/radv/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/radv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/radv/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/radv/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Navigation öffnen" data-nav-close="Navigation schließen" class="page-learn-radv">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UNABHÄNGIGE FELDBEOBACHTUNGEN <span class="rail-slash">/</span> GAMING UNTER LINUX</span><span class="rail-right">KOPENHAGEN · BETRIEBEN VON EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/de/" aria-label="Linux Observatory – Startseite"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hauptnavigation" class="primary-nav">
+<a href="/de/start-here/">Hier starten</a>
+<a href="/observations/">Beobachtungen</a>
+<a href="/methodology/">Methode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/de/learn/">Lernen</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Aufnahmen ansehen <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet YouTube in einem neuen Tab)</span></a>
+<button class="nav-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+<a href="/de/start-here/">Hier starten</a><a href="/observations/">Beobachtungen</a><a href="/methodology/">Methodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/de/learn/">Lernen</a><a href="/blog/">Blog</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über uns</a><a href="/faq/">Häufige Fragen</a>
+<a href="/support/">Unterstützen</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprache"><div class="shell language-inner"><span>Sprache</span><a href="/learn/radv/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/radv/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/radv/" lang="de" hreflang="de" data-language="de" aria-current="page">Deutsch</a><a href="/zh-hans/learn/radv/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/de/">STARTSEITE</a><span>/</span><a href="/de/learn/">Praxisleitfäden</a><span>/</span>GRAFIKSTACK</div><div class="eyebrow">PRAXISLEITFÄDEN / GRAFIKSTACK</div><h1>Was ist RADV beim Spielen unter Linux?</h1><p class="lead">Mesa RADV, Vulkan, Proton und der Aufbau der AMD-Grafiktreiber verständlich erklärt.</p><div class="article-byline">LINUX OBSERVATORY · <span>LEITFADEN</span> · STAND NOVEMBER 2026 · OHNE BENCHMARKDATEN</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">In Beschreibungen von Linux-Spielvideos stehen oft Mesa, RADV, Vulkan und Proton nebeneinander. Welche Aufgabe übernimmt jeder dieser Bausteine?</p>
+<h2 id="driver">RADV ist ein Grafiktreiber</h2>
+<p>RADV ist ein Vulkan-Treiber im Benutzerraum für viele AMD-Grafikkarten. Er gehört zum quelloffenen Mesa-Projekt und setzt unter anderem Vulkan-Anfragen eines Spiels in Befehle für unterstützte AMD-GPUs um.</p>
+<p>Stell dir vor, das Spiel beschreibt ein Bild. Vulkan ist die gemeinsame Fachsprache. RADV versteht sie und kann die jeweilige GPU anweisen. Der Vergleich vereinfacht die genaue API-Grenze.</p>
+<h2 id="mesa">Was ist dann Mesa?</h2>
+<p>Mesa umfasst verschiedene Grafikimplementierungen und zugehörige Komponenten, darunter RADV. Der Linux-Kernel enthält außerdem den Treiber amdgpu. Kernel- und Benutzerraumtreiber teilen sich die Aufgaben.</p>
+<p>Die <a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">RADV-Dokumentation von Mesa</a> erklärt die Aufteilung. Der Benutzerraumtreiber übernimmt hardwarespezifische Aufgaben wie Shader und Befehlsaufzeichnung. Der Kerneltreiber verwaltet Ressourcen und den Zugriff auf tieferer Ebene.</p>
+<h2 id="windows">Wie kann ein Windows-Spiel RADV nutzen?</h2>
+<p>Viele Windows-Spiele nutzen die Grafik-API Direct3D. Unter Steams Proton kann DXVK Direct3D 9, 10 und 11 in Vulkan übersetzen. Für Direct3D 12 übernimmt das VKD3D-Proton. RADV setzt die Vulkan-Anfragen für die unterstützte AMD-Karte um.</p>
+<p>Der vereinfachte Ablauf</p>
+<pre><code>Windows-Spiel → Proton / Wine
+→ DXVK oder VKD3D-Proton (falls nötig)
+→ Vulkan → Mesa RADV → amdgpu / AMD-GPU</code></pre>
+<p>Spiele mit nativer Vulkan-Unterstützung können die Direct3D-Übersetzung umgehen. Native OpenGL-Spiele nutzen einen OpenGL-Treiber. Compositor und Anzeigeprotokoll ergänzen weitere Ebenen, die hier fehlen.</p>
+<h2 id="updates">Warum ist die Mesa-Version wichtig?</h2>
+<p>Treiberupdates können Fehler beheben, Leistung verändern, neue Hardware unterstützen oder Probleme einzelner Anwendungen umgehen. Ein Spiel kann sich mit einem anderen Mesa-Build anders verhalten. Zwei Videos belegen Mesa als Ursache nur, wenn Last und übrige Bedingungen kontrolliert wurden.</p>
+<p>Deshalb achtet Linux Observatory auf Softwareversionen. Spielpatches, Kernelupdates, Proton-Varianten, Einstellungen und Treiber können das Ergebnis beeinflussen. Eine genaue Beschreibung erleichtert den Vergleich und macht die Grenzen der Beobachtung deutlich.</p>
+<h2 id="observe">Was lässt sich tatsächlich beobachten?</h2>
+<p>Eine Aufnahme zeigt, ob ein Spiel unter den angegebenen Bedingungen startet, Bilder rendert, ruckelt oder abstürzt. Das Overlay kann Auslastung und Zeiten anzeigen. Interne Treiberentscheidungen bleiben oft unsichtbar. Für die Ursachenanalyse braucht es häufig Protokolle, Profiling, kontrollierte Wiederholung und die Einschätzung der Entwickler.</p>
+<h2 id="sources">Weiterlesen bei den Projekten</h2>
+<ul><li><a href="https://docs.mesa3d.org/drivers/radv.html" target="_blank" rel="noopener noreferrer">Offizielle Mesa-RADV-Dokumentation</a></li><li><a href="https://github.com/ValveSoftware/Proton" target="_blank" rel="noopener noreferrer">Proton-Repository von Valve</a></li><li><a href="https://github.com/ValveSoftware/dxvk" target="_blank" rel="noopener noreferrer">DXVK-Repository</a></li><li><a href="https://github.com/HansKristian-Work/vkd3d-proton" target="_blank" rel="noopener noreferrer">VKD3D-Proton-Repository</a></li></ul>
+<div class="callout"><strong>Kurz gesagt</strong><p>Proton hilft, viele Windows-Spiele unter Linux auszuführen. DXVK oder VKD3D-Proton können Direct3D in Vulkan übersetzen. RADV implementiert Vulkan für unterstützte AMD-GPUs.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/de/learn/">← Alle Leitfäden</a></p></article><aside class="article-aside" aria-label="Auf dieser Seite"><div class="eyebrow">AUF DIESER SEITE</div><a href="#driver">RADV ist ein Grafiktreiber</a><a href="#mesa">Was ist dann Mesa?</a><a href="#windows">Wie kann ein Windows-Spiel RADV nutzen?</a><a href="#updates">Warum ist die Mesa-Version wichtig?</a><a href="#observe">Was lässt sich tatsächlich beobachten?</a><a href="#sources">Weiterlesen bei den Projekten</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">EINORDNUNG</div><p class="small-note">Dieser Leitfaden erklärt Begriffe. Abbildungen verwenden synthetische Daten. Kontrollierte Vergleiche und Spielaufnahmen sind gesonderte Inhalte.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Startseite, Projektvorstellung, Einstieg und die vier Leitfäden sind in vier Sprachen verfügbar. Die Originaltitel der Videos sind auf Englisch.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">DIE AUFNAHMEN SIND DIE EVIDENZ.</div><h2>Sieh es dir selbst an.</h2><p>Ein einzelner Durchlauf dokumentiert, was unter bestimmten Bedingungen passiert ist. Sieh dir die Aufnahme an. Prüfe die Bildschirmwerte. Stelle bessere Fragen.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Den YouTube-Kanal entdecken <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet einen neuen Tab)</span></a></div><div class="footer-links"><div><span>ENTDECKEN</span><a href="/de/start-here/">Neu bei Linux?</a><a href="/observations/">Beobachtungen</a><a href="/metrics/">Die Zahlen verstehen</a><a href="/extreme-resolution/">Über 4K hinaus</a><a href="/de/learn/">Technische Leitfäden</a></div><div><span>DAS PROJEKT</span><a href="/support/">Die Tests unterstützen</a><a href="/blog/">Blog</a><a href="/methodology/">Methodik</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über das Observatorium</a><a href="/operator/">Betreiber</a><a href="/faq/">Häufige Fragen</a><a href="/contact/">Kontakt und Namensnennung</a></div></div></div><div class="shell footer-bottom"><a href="/de/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Unabhängig. Ohne Sponsoren. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Namensnennung</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

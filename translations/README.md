@@ -1,10 +1,10 @@
 # Static translations
 
-English remains the original at `/`, `/about/`, and `/start-here/`.
+English remains the original at `/`, `/about/`, `/start-here/`, the Learn index and its four field guides.
 Danish, German, and Simplified Chinese use `/da/`, `/de/`, and `/zh-hans/`.
 
-Edit the three English pages for shared structure. Update the corresponding
-English-string keys and translations in each JSON file when copy changes.
+Edit the English pages for shared structure. Update the corresponding
+English-string keys, inline HTML fragments and translations in each JSON file when copy changes.
 The JSON files also contain descriptions and interactive/accessibility text.
 Game names, technical identifiers, recording destinations and metric values
 are intentionally preserved. Other sections remain English.

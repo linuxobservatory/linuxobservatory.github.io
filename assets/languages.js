@@ -3,7 +3,7 @@
   'use strict';
   const supported = ['en', 'da', 'de', 'zh-Hans'];
   const key = 'linux-observatory-language';
-  const routes = ['/', '/about/', '/start-here/'];
+  const routes = ["/", "/about/", "/start-here/", "/learn/", "/learn/frame-pacing/", "/learn/mangohud/", "/learn/radv/", "/learn/extreme-resolution/"];
   const path = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
   const localized = /^\/(da|de|zh-hans)(\/.*)$/.exec(path);
   const page = localized ? localized[2] : path;

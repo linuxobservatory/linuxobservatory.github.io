@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/zh-hans/learn/mangohud/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="如何读懂 MangoHud 性能浮层 | Linux Observatory">
+<meta property="og:description" content="了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。">
+<meta property="og:url" content="https://linuxobservatory.github.io/zh-hans/learn/mangohud/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory：观察 Linux 游戏表现">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何读懂 MangoHud 性能浮层 | Linux Observatory">
+<meta name="twitter:description" content="了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。">
+<title>如何读懂 MangoHud 性能浮层 | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "如何读懂 MangoHud 性能浮层 | Linux Observatory", "description": "了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。", "url": "https://linuxobservatory.github.io/zh-hans/learn/mangohud/", "inLanguage": "zh-Hans", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/mangohud/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/mangohud/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/mangohud/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/mangohud/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/mangohud/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="打开导航" data-nav-close="关闭导航" class="page-learn-mangohud">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> 独立实地观察 <span class="rail-slash">/</span> LINUX 游戏</span><span class="rail-right">哥本哈根 · 由 EDIZ INIZIEL 运营</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/zh-hans/" aria-label="Linux Observatory 首页"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="主导航" class="primary-nav">
+<a href="/zh-hans/start-here/">从这里开始</a>
+<a href="/observations/">观察记录</a>
+<a href="/methodology/">方法</a>
+<a href="/graphics-stack/">图形栈</a>
+<a href="/zh-hans/learn/">学习</a>
+<a href="/blog/">博客</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">观看实况 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开 YouTube）</span></a>
+<button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
+<a href="/zh-hans/start-here/">从这里开始</a><a href="/observations/">观察记录</a><a href="/methodology/">方法论</a><a href="/graphics-stack/">图形栈</a><a href="/zh-hans/learn/">学习</a><a href="/blog/">博客</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于</a><a href="/faq/">常见问题</a>
+<a href="/support/">支持</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="语言"><div class="shell language-inner"><span>语言</span><a href="/learn/mangohud/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/mangohud/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/mangohud/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/mangohud/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans" aria-current="page">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/zh-hans/">首页</a><span>/</span><a href="/zh-hans/learn/">技术指南</a><span>/</span>测量基础</div><div class="eyebrow">技术指南 / 测量基础</div><h1>如何读懂 MangoHud 性能浮层</h1><p class="lead">了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。</p><div class="article-byline">LINUX OBSERVATORY · <span>技术指南</span> · 2026 年 11 月更新 · 未使用基准测试数据</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">游戏占满了屏幕，角落里跳动着 FPS、GPU、CPU、VRAM 和毫秒数。这些读数让你一眼看到电脑正在做什么。</p>
+<h2 id="what">什么是 MangoHud？</h2>
+<p>MangoHud 是一款开源浮层，适用于受支持的 Vulkan 和 OpenGL 程序。它可以显示帧率、帧时间、资源使用量和温度，也可以按配置记录测量数据。可用传感器和读数精度取决于硬件、驱动、游戏使用的图形 API 及系统配置。</p>
+<p>观看 Linux Observatory 的录像时，可以把画面和读数对照起来。游戏顿了一下，帧时间有变化吗？提高分辨率时，资源需求如何变化？</p>
+<h2 id="reading">按这个顺序读数</h2>
+<ol><li>FPS 表示一段时间内平均每秒生成多少帧。它适合快速了解帧率，但无法完整描述流畅度。</li><li>帧时间反映单帧耗时。曲线上的尖峰有助于定位异常延迟。</li><li>GPU 负载估算图形引擎的繁忙程度。高负载无法指出具体哪项操作最耗时。</li><li>VRAM 是显存统计。已分配、已预留和实际使用的显存可能各不相同。</li><li>CPU 和内存读数反映系统其他部分的状态，尤其适合观察瓶颈可能并非只在显卡上的情况。</li></ol>
+<figure class="figure"><svg viewBox="0 0 700 330" role="img" aria-label="这是用于教学的模拟浮层。标签和数值仅作示例，实际布局取决于 MangoHud 的配置。"><rect width="700" height="330" fill="#0d1214"/><rect x="27" y="26" width="330" height="270" rx="7" fill="#172123" stroke="#57716a"/><g font-family="monospace" fill="#e6eae7"><text x="47" y="54" font-size="14" fill="#ff8990">模拟浮层示例</text><text x="47" y="105" font-size="44" font-weight="700">84 FPS</text><text x="47" y="139" font-size="16">帧时间  11.9 ms</text><text x="47" y="168" font-size="16">GPU 负载  92%</text><text x="47" y="197" font-size="16">已分配显存  9.1 GiB</text><text x="47" y="226" font-size="16">CPU 使用率  38%</text><text x="47" y="260" font-size="11" fill="#a8b6b0">非游戏实测数据</text></g><g font-family="Arial,sans-serif" font-size="16" fill="#e7efea"><text x="390" y="99">1. 每秒帧数</text><text x="390" y="138">2. 帧与帧的间隔</text><text x="390" y="177">3. 估算图形负载</text><text x="390" y="216">4. 显存统计</text><text x="390" y="255">5. 处理器活动</text></g><g stroke="#ff8990" stroke-width="1.5"><path d="M335 91 L380 91 M335 130 L380 130 M335 169 L380 169 M335 208 L380 208 M335 247 L380 247"/></g></svg><figcaption>这是用于教学的模拟浮层。标签和数值仅作示例，实际布局取决于 MangoHud 的配置。</figcaption></figure>
+<h2 id="interpret">读数不能证明什么？</h2>
+<p>GPU 使用率达到 99% 说明它可能很忙，却不能证明每次掉速都受 GPU 限制。编译着色器、等待数据和许多其他因素都可能造成帧时间尖峰。显存读数很大，也不能直接证明物理显存已耗尽。</p>
+<p>还要考虑传感器的采样频率。间隔采集的 CPU 或 GPU 使用率和逐帧计时是不同的观测量。屏幕上的数字可能经过平滑处理，刷新间隔也可能不同。</p>
+<h2 id="example">怎样分析一段录像</h2>
+<p>先正常观看，不必盯着每个数字。再选一次转动镜头、加载切换或特效爆发，回放那一刻。画面真的卡了吗？帧时间曲线怎样变化？能确认设置和分辨率吗？同样的现象会重现吗？</p>
+<p>“我看见了卡顿，但还不知道原因”是负责任的结论，也让下一次测试有了明确目标。</p>
+<h2 id="tools">MangoHud 与其他测量工具</h2>
+<p>Linux Observatory 也会在合适时使用 Gallium_HUD。工具支持的 API、计数器、采样方式和测量开销各有差异。直接比较两个浮层前，要先核对指标定义和采集方法。</p>
+<p>有关配置、支持的指标、帧时间日志及各平台限制，请参阅 <a href="https://github.com/flightlessmango/MangoHud" target="_blank" rel="noopener noreferrer">MangoHud 项目文档</a>。录像中声称测得的数据应取自实际读数，不能从示意图推断。</p>
+<div class="callout"><strong>要点</strong><p>浮层给出线索，游戏画面交代场景。把两者结合起来，比单看一张 FPS 截图更有信息量。</p></div><p style="margin-top:38px"><a class="arrow-link" href="/zh-hans/learn/">← 返回指南目录</a></p></article><aside class="article-aside" aria-label="本页内容"><div class="eyebrow">本页内容</div><a href="#what">什么是 MangoHud？</a><a href="#reading">按这个顺序读数</a><a href="#interpret">读数不能证明什么？</a><a href="#example">怎样分析一段录像</a><a href="#tools">MangoHud 与其他测量工具</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">资料性质</div><p class="small-note">本文用于解释概念，不是受控对比或游戏实测记录。示意图使用模拟数据。</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>首页、关于、入门和四篇技术指南均提供四种语言。视频原标题为英文。</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">录像就是证据。</div><h2>亲自看看。</h2><p>一次运行记录了特定条件下发生的情况。观看录像，查看屏幕指标，提出更好的问题。</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">探索 YouTube 频道 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开）</span></a></div><div class="footer-links"><div><span>探索</span><a href="/zh-hans/start-here/">刚接触 Linux？</a><a href="/observations/">观察记录</a><a href="/metrics/">理解数值</a><a href="/extreme-resolution/">超越 4K</a><a href="/zh-hans/learn/">技术指南</a></div><div><span>项目</span><a href="/support/">支持测试</a><a href="/blog/">博客</a><a href="/methodology/">方法论</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于观测站</a><a href="/operator/">运营者</a><a href="/faq/">常见问题</a><a href="/contact/">联系与署名</a></div></div></div><div class="shell footer-bottom"><a href="/zh-hans/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>独立。无赞助。Ediz Iniziel。</span><span>© 2026 Linux Observatory · <a href="/contact/">署名</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

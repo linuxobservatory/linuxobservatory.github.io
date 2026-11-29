@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="学习解读读数，了解录像背后的图形栈。无论你是 Linux 新手还是老手，这些指南都能帮助你理解实验。实际发生了什么，仍要看录像本身。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/zh-hans/learn/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="技术指南 | Linux Observatory">
+<meta property="og:description" content="学习解读读数，了解录像背后的图形栈。无论你是 Linux 新手还是老手，这些指南都能帮助你理解实验。实际发生了什么，仍要看录像本身。">
+<meta property="og:url" content="https://linuxobservatory.github.io/zh-hans/learn/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory：观察 Linux 游戏表现">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="技术指南 | Linux Observatory">
+<meta name="twitter:description" content="学习解读读数，了解录像背后的图形栈。无论你是 Linux 新手还是老手，这些指南都能帮助你理解实验。实际发生了什么，仍要看录像本身。">
+<title>技术指南 | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "技术指南 | Linux Observatory", "description": "学习解读读数，了解录像背后的图形栈。无论你是 Linux 新手还是老手，这些指南都能帮助你理解实验。实际发生了什么，仍要看录像本身。", "url": "https://linuxobservatory.github.io/zh-hans/learn/", "inLanguage": "zh-Hans", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="打开导航" data-nav-close="关闭导航" class="page-learn">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> 独立实地观察 <span class="rail-slash">/</span> LINUX 游戏</span><span class="rail-right">哥本哈根 · 由 EDIZ INIZIEL 运营</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/zh-hans/" aria-label="Linux Observatory 首页"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="主导航" class="primary-nav">
+<a href="/zh-hans/start-here/">从这里开始</a>
+<a href="/observations/">观察记录</a>
+<a href="/methodology/">方法</a>
+<a href="/graphics-stack/">图形栈</a>
+<a href="/zh-hans/learn/" aria-current="page">学习</a>
+<a href="/blog/">博客</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">观看实况 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开 YouTube）</span></a>
+<button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
+<a href="/zh-hans/start-here/">从这里开始</a><a href="/observations/">观察记录</a><a href="/methodology/">方法论</a><a href="/graphics-stack/">图形栈</a><a href="/zh-hans/learn/">学习</a><a href="/blog/">博客</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于</a><a href="/faq/">常见问题</a>
+<a href="/support/">支持</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="语言"><div class="shell language-inner"><span>语言</span><a href="/learn/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="/zh-hans/learn/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans" aria-current="page">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="page-intro"><div class="shell"><div class="eyebrow">深入了解</div><h1>技术指南</h1><p class="lead">学习解读读数，了解录像背后的图形栈。无论你是 Linux 新手还是老手，这些指南都能帮助你理解实验。实际发生了什么，仍要看录像本身。</p></div></section><section class="section"><div class="shell"><div class="grid-2"><div class="tile"><div class="tile-n">帧节奏 / 4–6 分钟</div><a class="cover-link" href="/zh-hans/learn/frame-pacing/"><h3>为什么 100 FPS 的游戏仍会卡顿？ <span aria-hidden="true">→</span></h3></a><p>从帧率、帧时间和 1% low 入门，了解为什么一个平均值说不清游戏流畅度。</p></div><div class="tile"><div class="tile-n">测量基础 / 5–7 分钟</div><a class="cover-link" href="/zh-hans/learn/mangohud/"><h3>如何读懂 MangoHud 性能浮层 <span aria-hidden="true">→</span></h3></a><p>了解 Linux 游戏录像中的帧率、帧时间、GPU 负载和显存，以及这些数字能告诉你什么。</p></div><div class="tile"><div class="tile-n">图形栈 / 6–8 分钟</div><a class="cover-link" href="/zh-hans/learn/radv/"><h3>Linux 游戏中的 RADV 是什么？ <span aria-hidden="true">→</span></h3></a><p>用通俗的语言认识 Mesa RADV、Vulkan、Proton 和 AMD 图形驱动栈。</p></div><div class="tile"><div class="tile-n">极限实验 / 6–8 分钟</div><a class="cover-link" href="/zh-hans/learn/extreme-resolution/"><h3>Linux 游戏超过 4K 后会怎样？ <span aria-hidden="true">→</span></h3></a><p>即使 16K 或 32K 的负载远超日常游戏所需，观察这样的渲染实验仍然有意义。</p></div></div><div class="callout"><strong>指南的资料来源</strong><p>文章列出项目的一手资料，并区分技术解释与 Ediz Iniziel 的实际观察。指南中没有虚构的基准测试统计。</p></div></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>首页、关于、入门和四篇技术指南均提供四种语言。视频原标题为英文。</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">录像就是证据。</div><h2>亲自看看。</h2><p>一次运行记录了特定条件下发生的情况。观看录像，查看屏幕指标，提出更好的问题。</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">探索 YouTube 频道 <span aria-hidden="true">↗</span><span class="visually-hidden"> （在新标签页中打开）</span></a></div><div class="footer-links"><div><span>探索</span><a href="/zh-hans/start-here/">刚接触 Linux？</a><a href="/observations/">观察记录</a><a href="/metrics/">理解数值</a><a href="/extreme-resolution/">超越 4K</a><a href="/zh-hans/learn/">技术指南</a></div><div><span>项目</span><a href="/support/">支持测试</a><a href="/blog/">博客</a><a href="/methodology/">方法论</a><a href="/test-environment/">测试环境</a><a href="/zh-hans/about/">关于观测站</a><a href="/operator/">运营者</a><a href="/faq/">常见问题</a><a href="/contact/">联系与署名</a></div></div></div><div class="shell footer-bottom"><a href="/zh-hans/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>独立。无赞助。Ediz Iniziel。</span><span>© 2026 Linux Observatory · <a href="/contact/">署名</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>

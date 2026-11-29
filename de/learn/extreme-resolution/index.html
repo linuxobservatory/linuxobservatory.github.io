@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<meta name="description" content="Warum sich ein Versuch mit 16K oder 32K lohnt, selbst wenn die Auflösung für den Spielalltag viel zu anspruchsvoll ist.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://linuxobservatory.github.io/de/learn/extreme-resolution/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linux Observatory">
+<meta property="og:title" content="Was passiert unter Linux jenseits von 4K? | Linux Observatory">
+<meta property="og:description" content="Warum sich ein Versuch mit 16K oder 32K lohnt, selbst wenn die Auflösung für den Spielalltag viel zu anspruchsvoll ist.">
+<meta property="og:url" content="https://linuxobservatory.github.io/de/learn/extreme-resolution/">
+<meta property="og:image" content="https://linuxobservatory.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="Linux Observatory: Linux-Gaming unter Beobachtung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Was passiert unter Linux jenseits von 4K? | Linux Observatory">
+<meta name="twitter:description" content="Warum sich ein Versuch mit 16K oder 32K lohnt, selbst wenn die Auflösung für den Spielalltag viel zu anspruchsvoll ist.">
+<title>Was passiert unter Linux jenseits von 4K? | Linux Observatory</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261111">
+<noscript><style>@media(max-width:1100px){.mobile-nav[hidden]{display:grid}.nav-toggle{display:none}}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Was passiert unter Linux jenseits von 4K? | Linux Observatory", "description": "Warum sich ein Versuch mit 16K oder 32K lohnt, selbst wenn die Auflösung für den Spielalltag viel zu anspruchsvoll ist.", "url": "https://linuxobservatory.github.io/de/learn/extreme-resolution/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Linux Observatory", "url": "https://linuxobservatory.github.io/"}, "author": {"@type": "Person", "name": "Ediz Iniziel"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Linux Observatory Blog" href="/blog/feed.xml">
+<!-- i18n:start -->
+<link rel="alternate" hreflang="en" href="https://linuxobservatory.github.io/learn/extreme-resolution/">
+<link rel="alternate" hreflang="da" href="https://linuxobservatory.github.io/da/learn/extreme-resolution/">
+<link rel="alternate" hreflang="de" href="https://linuxobservatory.github.io/de/learn/extreme-resolution/">
+<link rel="alternate" hreflang="zh-Hans" href="https://linuxobservatory.github.io/zh-hans/learn/extreme-resolution/">
+<link rel="alternate" hreflang="x-default" href="https://linuxobservatory.github.io/learn/extreme-resolution/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="stylesheet" href="/assets/languages.css?v=20261117">
+<script src="/assets/languages.js?v=20261129"></script>
+<!-- i18n:end --></head>
+<body data-nav-open="Navigation öffnen" data-nav-close="Navigation schließen" class="page-learn-extreme-resolution">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<div class="utility-rail"><div class="shell rail-inside"><span><span class="pulse" aria-hidden="true"></span> UNABHÄNGIGE FELDBEOBACHTUNGEN <span class="rail-slash">/</span> GAMING UNTER LINUX</span><span class="rail-right">KOPENHAGEN · BETRIEBEN VON EDIZ INIZIEL</span></div></div>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand-lockup" href="/de/" aria-label="Linux Observatory – Startseite"><span class="brand-mark" aria-hidden="true">L<span>O</span><i></i></span><span class="brand-wordmark">LINUX<br>OBSERVATORY</span></a>
+<nav aria-label="Hauptnavigation" class="primary-nav">
+<a href="/de/start-here/">Hier starten</a>
+<a href="/observations/">Beobachtungen</a>
+<a href="/methodology/">Methode</a>
+<a href="/graphics-stack/">Grafikstack</a>
+<a href="/de/learn/">Lernen</a>
+<a href="/blog/">Blog</a>
+</nav>
+<a class="header-watch" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Aufnahmen ansehen <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet YouTube in einem neuen Tab)</span></a>
+<button class="nav-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+</div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+<a href="/de/start-here/">Hier starten</a><a href="/observations/">Beobachtungen</a><a href="/methodology/">Methodik</a><a href="/graphics-stack/">Grafikstack</a><a href="/de/learn/">Lernen</a><a href="/blog/">Blog</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über uns</a><a href="/faq/">Häufige Fragen</a>
+<a href="/support/">Unterstützen</a></nav></header><!-- i18n:start --><nav class="language-nav" aria-label="Sprache"><div class="shell language-inner"><span>Sprache</span><a href="/learn/extreme-resolution/" lang="en" hreflang="en" data-language="en">English</a><a href="/da/learn/extreme-resolution/" lang="da" hreflang="da" data-language="da">Dansk</a><a href="/de/learn/extreme-resolution/" lang="de" hreflang="de" data-language="de" aria-current="page">Deutsch</a><a href="/zh-hans/learn/extreme-resolution/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-Hans">简体中文</a></div></nav><!-- i18n:end -->
+<main id="main"><section class="article-hero"><div class="shell"><div class="breadcrumbs"><a href="/de/">STARTSEITE</a><span>/</span><a href="/de/learn/">Praxisleitfäden</a><span>/</span>EXTREMTESTS</div><div class="eyebrow">PRAXISLEITFÄDEN / EXTREMTESTS</div><h1>Was passiert unter Linux jenseits von 4K?</h1><p class="lead">Warum sich ein Versuch mit 16K oder 32K lohnt, selbst wenn die Auflösung für den Spielalltag viel zu anspruchsvoll ist.</p><div class="article-byline">LINUX OBSERVATORY · <span>LEITFADEN</span> · STAND NOVEMBER 2026 · OHNE BENCHMARKDATEN</div></div></section><section class="section-tight"><div class="shell article-layout"><article class="prose"><p class="lead">Wie testet man 8K, 16K oder mehr auf einem 4K-Monitor? Und warum lässt man ein Spiel absichtlich mit nur wenigen Bildern pro Sekunde laufen?</p>
+<h2 id="pixels">Zuerst die Pixel zählen</h2>
+<p>Ein 4K-UHD-Bild misst 3.840 × 2.160 Pixel, insgesamt 8.294.400. 8K UHD hat viermal so viele. Das im Projekt als 16K bezeichnete Ziel von 15.360 × 8.640 hat die sechzehnfache Pixelzahl von 4K UHD.</p>
+<p>Ediz hat auch 32.768 × 18.432 erprobt, rund 604 Millionen Pixel pro Bild. Das entspricht etwa dem 72,8-Fachen von 4K. Dieses Verhältnis beschreibt die Bildgröße, weder die gemessene GPU-Last noch die erreichte Bildrate.</p>
+<p>Mehr Pixel bedeuten oft mehr Shaderarbeit und Speicherbedarf. Die Kosten steigen aber nicht um einen festen Faktor. Engine, Upscaling, Szene, Effekte, Kachelung und Implementierungsgrenzen spielen mit.</p>
+<h2 id="screen">Der Monitor kann weiterhin 4K haben</h2>
+<p>Ein Spiel kann in ein virtuelles Ziel oberhalb der Monitorauflösung rendern. Das Ergebnis wird dann verkleinert. Gamescope kann dem Spiel eine virtuelle Anzeige mit eigener Auflösung und getrennten Ausgabemaßen bereitstellen. Andere Verfahren für virtuelle Superauflösung erlauben eine ähnliche Trennung.</p>
+<p>Das Panel bekommt dadurch keine 16.000 physischen Pixel in der Breite. Die interne Renderfläche kann vor der Ausgabe auf dem echten Monitor so groß sein.</p>
+<h2 id="memory">Schon ein Bild kann viel Speicher brauchen</h2>
+<p>Ein einzelnes Farbbild mit 32 Bit (vier Byte) pro Pixel belegt bei 32.768 × 18.432 rechnerisch 2.415.919.104 Byte, rund 2,25 GiB. Tiefenpuffer, Zwischenziele, Swapchain-Bilder, Texturen und Engine-Allokationen kommen hinzu. Ausrichtung, Kompression, Kachelung und Implementierung beeinflussen die tatsächliche Belegung.</p>
+<p>Die Rechnung erklärt den Druck auf Speicherbudgets und Allokationsgrenzen. Ein konkretes Renderziel muss nicht exakt 2,25 GiB belegen, und eine Karte mit 20 GB muss daran nicht scheitern.</p>
+<h2 id="failure">Was sagt ein Absturz aus?</h2>
+<p>Ein Absturz zeigt, dass ein Lauf in einer bestimmten Konfiguration scheiterte. Denkbar sind Speicherdruck, eine Annahme der Engine, Treiber- oder API-Grenzen, der Compositor oder ein unabhängiger Softwarefehler.</p>
+<p>Wiederhole den Lauf, ändere jeweils einen Faktor und sichere Fehlermeldungen oder Protokolle. Für eine Ursache braucht es Belege, die konkurrierende Erklärungen unterscheiden.</p>
+<h2 id="why">Warum überhaupt so testen?</h2>
+<p>Außerhalb des üblichen Betriebs können sehr große Renderziele Skalierungsgrenzen, Speicherverhalten, Instabilität oder unerwartete Leistungsmuster zeigen. Auch der Punkt, an dem ein System unbrauchbar wird, ist eine Beobachtung wert.</p>
+<p>Linux Observatory dokumentiert Bedingungen und sichtbare Ergebnisse. Auch ein unpraktischer Versuch liefert Erkenntnisse. Für die Leistung im Alltag bleibt gewöhnliches 4K-Gameplay eine wichtige Referenz.</p>
+<h2 id="sources">Technischer Hintergrund</h2>
+<p>Die <a href="https://github.com/ValveSoftware/gamescope" target="_blank" rel="noopener noreferrer">Projektbeschreibung von Gamescope</a> erläutert virtuelle Anzeigen und Skalierung. Die <a href="https://docs.vulkan.org/spec/latest/" target="_blank" rel="noopener noreferrer">Vulkan-Spezifikation</a> behandelt Ressourcen- und Gerätegrenzen. Die Pixelrechnung der Website steht in der <a href="/extreme-resolution/">Auflösungstabelle</a>.</p>
+<div class="callout"><strong>Kurz gesagt</strong><p>Eine extreme Auflösung erzeugt gezielt eine hohe Last. So lässt sich beobachten, wie eine bestimmte Linux-Grafikkonfiguration reagiert. Die Spielbarkeit im Alltag ist eine eigene Frage.</p></div><p style="margin-top:38px"><a class="arrow-link" href="/de/learn/">← Alle Leitfäden</a></p></article><aside class="article-aside" aria-label="Auf dieser Seite"><div class="eyebrow">AUF DIESER SEITE</div><a href="#pixels">Zuerst die Pixel zählen</a><a href="#screen">Der Monitor kann weiterhin 4K haben</a><a href="#memory">Schon ein Bild kann viel Speicher brauchen</a><a href="#failure">Was sagt ein Absturz aus?</a><a href="#why">Warum überhaupt so testen?</a><a href="#sources">Technischer Hintergrund</a><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="note-label">EINORDNUNG</div><p class="small-note">Dieser Leitfaden erklärt Begriffe. Abbildungen verwenden synthetische Daten. Kontrollierte Vergleiche und Spielaufnahmen sind gesonderte Inhalte.</p></aside></div></section></main>
+<!-- i18n:start --><div class="shell language-note"><p>Startseite, Projektvorstellung, Einstieg und die vier Leitfäden sind in vier Sprachen verfügbar. Die Originaltitel der Videos sind auf Englisch.</p></div><!-- i18n:end --><footer class="site-footer"><div class="shell footer-top"><div><div class="eyebrow">DIE AUFNAHMEN SIND DIE EVIDENZ.</div><h2>Sieh es dir selbst an.</h2><p>Ein einzelner Durchlauf dokumentiert, was unter bestimmten Bedingungen passiert ist. Sieh dir die Aufnahme an. Prüfe die Bildschirmwerte. Stelle bessere Fragen.</p><a class="button button-accent" href="https://www.youtube.com/@LinuxObservatory" target="_blank" rel="noopener noreferrer">Den YouTube-Kanal entdecken <span aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet einen neuen Tab)</span></a></div><div class="footer-links"><div><span>ENTDECKEN</span><a href="/de/start-here/">Neu bei Linux?</a><a href="/observations/">Beobachtungen</a><a href="/metrics/">Die Zahlen verstehen</a><a href="/extreme-resolution/">Über 4K hinaus</a><a href="/de/learn/">Technische Leitfäden</a></div><div><span>DAS PROJEKT</span><a href="/support/">Die Tests unterstützen</a><a href="/blog/">Blog</a><a href="/methodology/">Methodik</a><a href="/test-environment/">Testumgebung</a><a href="/de/about/">Über das Observatorium</a><a href="/operator/">Betreiber</a><a href="/faq/">Häufige Fragen</a><a href="/contact/">Kontakt und Namensnennung</a></div></div></div><div class="shell footer-bottom"><a href="/de/" class="footer-logo">LINUX <strong>OBSERVATORY</strong></a><span>Unabhängig. Ohne Sponsoren. Ediz Iniziel.</span><span>© 2026 Linux Observatory · <a href="/contact/">Namensnennung</a></span></div></footer>
+<script src="/assets/site.js?v=20261117-i18n" defer></script>
+</body></html>
