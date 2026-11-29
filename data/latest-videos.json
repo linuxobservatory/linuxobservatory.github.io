@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-11-27T18:25:22.398803+00:00",
+  "updated_at": "2026-11-29T04:51:51.809357+00:00",
   "videos": [
+    {
+      "id": "105xcNCK2QU",
+      "title": "Pixel Gun 2 on Linux (Free-To-Play) – Voxel Chaos Under the Performance Microscope!",
+      "published": "2026-11-29T04:47:09+00:00",
+      "url": "https://www.youtube.com/watch?v=105xcNCK2QU",
+      "thumbnail": "https://i.ytimg.com/vi/105xcNCK2QU/hqdefault.jpg"
+    },
     {
       "id": "cV0rlsVq-TI",
       "title": "Warhammer 40K: Dawn of War IV Army Painter on Linux | Pick Your Chapter Colors | Fedora 45",
@@ -37,13 +44,6 @@
       "published": "2026-11-23T07:01:58+00:00",
       "url": "https://www.youtube.com/watch?v=87IfVdIXGFE",
       "thumbnail": "https://i.ytimg.com/vi/87IfVdIXGFE/hqdefault.jpg"
-    },
-    {
-      "id": "UiA9Y9YlpWM",
-      "title": "Horde Below | Can My Defenses Outlast the Zombie Swarm? (Fedora 45 + Proton-GE 11-12)",
-      "published": "2026-11-22T05:38:31+00:00",
-      "url": "https://www.youtube.com/watch?v=UiA9Y9YlpWM",
-      "thumbnail": "https://i.ytimg.com/vi/UiA9Y9YlpWM/hqdefault.jpg"
     }
   ]
 }
