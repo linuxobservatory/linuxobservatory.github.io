@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-11-30T05:57:48.955736+00:00",
+  "updated_at": "2026-11-30T07:39:22.139461+00:00",
   "videos": [
+    {
+      "id": "xEpXzKEfIQ4",
+      "title": "Taking Linux to the Skies! ✈️ | Deadstick Bush Pilot Simulator on Fedora 45 (Proton-GE 11-14)",
+      "published": "2026-11-30T06:42:13+00:00",
+      "url": "https://www.youtube.com/watch?v=xEpXzKEfIQ4",
+      "thumbnail": "https://i.ytimg.com/vi/xEpXzKEfIQ4/hqdefault.jpg"
+    },
     {
       "id": "zkf5xBT1fG0",
       "title": "Dispatch on Linux | Sending Superheroes to Work on Fedora 45 with Proton-GE 11-14",
@@ -37,13 +44,6 @@
       "published": "2026-11-27T10:35:33+00:00",
       "url": "https://www.youtube.com/watch?v=VFDjHfeClH4",
       "thumbnail": "https://i.ytimg.com/vi/VFDjHfeClH4/hqdefault.jpg"
-    },
-    {
-      "id": "jkSLWpFC2l0",
-      "title": "American Truck Simulator on Fedora 45 | Taking the Native Linux Build for a Drive",
-      "published": "2026-11-27T06:52:33+00:00",
-      "url": "https://www.youtube.com/watch?v=jkSLWpFC2l0",
-      "thumbnail": "https://i.ytimg.com/vi/jkSLWpFC2l0/hqdefault.jpg"
     }
   ]
 }
