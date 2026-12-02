@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-01T06:54:48.533325+00:00",
+  "updated_at": "2026-12-02T18:34:16.939010+00:00",
   "videos": [
+    {
+      "id": "lacTU1m7wBk",
+      "title": "Idle Pixel Battle on Linux | Free-to-Play Mass Pixel Warfare at 4K | Proton-GE 11-16 • Fedora 45",
+      "published": "2026-12-02T18:19:52+00:00",
+      "url": "https://www.youtube.com/watch?v=lacTU1m7wBk",
+      "thumbnail": "https://i.ytimg.com/vi/lacTU1m7wBk/hqdefault.jpg"
+    },
+    {
+      "id": "F92HFH0XtFw",
+      "title": "Defilade on Linux | Modern Trench Warfare RTS with Autonomous AI Soldiers (Fedora 45)",
+      "published": "2026-12-02T16:41:04+00:00",
+      "url": "https://www.youtube.com/watch?v=F92HFH0XtFw",
+      "thumbnail": "https://i.ytimg.com/vi/F92HFH0XtFw/hqdefault.jpg"
+    },
     {
       "id": "_9DAjO0Wlh0",
       "title": "Millions of Monsters, One Linux Machine! | MAR: Millions Are Rising – Linux Native on Fedora 45",
@@ -30,20 +44,6 @@
       "published": "2026-11-30T05:36:39+00:00",
       "url": "https://www.youtube.com/watch?v=zkf5xBT1fG0",
       "thumbnail": "https://i.ytimg.com/vi/zkf5xBT1fG0/hqdefault.jpg"
-    },
-    {
-      "id": "105xcNCK2QU",
-      "title": "Pixel Gun 2 on Linux (Free-To-Play) – Voxel Chaos Under the Performance Microscope!",
-      "published": "2026-11-29T04:47:09+00:00",
-      "url": "https://www.youtube.com/watch?v=105xcNCK2QU",
-      "thumbnail": "https://i.ytimg.com/vi/105xcNCK2QU/hqdefault.jpg"
-    },
-    {
-      "id": "cV0rlsVq-TI",
-      "title": "Warhammer 40K: Dawn of War IV Army Painter on Linux | Pick Your Chapter Colors | Fedora 45",
-      "published": "2026-11-27T17:42:04+00:00",
-      "url": "https://www.youtube.com/watch?v=cV0rlsVq-TI",
-      "thumbnail": "https://i.ytimg.com/vi/cV0rlsVq-TI/hqdefault.jpg"
     }
   ]
 }
