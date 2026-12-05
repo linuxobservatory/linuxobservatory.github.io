@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-05T03:39:46.286555+00:00",
+  "updated_at": "2026-12-05T04:46:42.751592+00:00",
   "videos": [
+    {
+      "id": "Ux5wDVdQOHo",
+      "title": "Rocket League | Linux Gameplay & Frametime Inspection (Proton / DXVK / MangoHud)",
+      "published": "2026-12-05T04:36:57+00:00",
+      "url": "https://www.youtube.com/watch?v=Ux5wDVdQOHo",
+      "thumbnail": "https://i.ytimg.com/vi/Ux5wDVdQOHo/hqdefault.jpg"
+    },
     {
       "id": "rWzJgIsypNo",
       "title": "OpenCNC3D (Command & Conquer 64 / RA3D) on Linux — OpenGL & Proton Metrics (RX 7900 XT)",
@@ -37,13 +44,6 @@
       "published": "2026-12-01T06:17:49+00:00",
       "url": "https://www.youtube.com/watch?v=_9DAjO0Wlh0",
       "thumbnail": "https://i.ytimg.com/vi/_9DAjO0Wlh0/hqdefault.jpg"
-    },
-    {
-      "id": "BU3R0kl7lCU",
-      "title": "No Proton Needed! Our Life: Now & Forever (Free-To-Play) Running Natively on Linux",
-      "published": "2026-12-01T05:46:41+00:00",
-      "url": "https://www.youtube.com/watch?v=BU3R0kl7lCU",
-      "thumbnail": "https://i.ytimg.com/vi/BU3R0kl7lCU/hqdefault.jpg"
     }
   ]
 }
