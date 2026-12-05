@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-05T08:04:10.569380+00:00",
+  "updated_at": "2026-12-05T15:05:56.184351+00:00",
   "videos": [
+    {
+      "id": "NP7JLKdO9Dc",
+      "title": "Solasta II on Linux – A New D&D Adventure Under the Telescope! | Linux Observatory",
+      "published": "2026-12-05T15:03:44+00:00",
+      "url": "https://www.youtube.com/watch?v=NP7JLKdO9Dc",
+      "thumbnail": "https://i.ytimg.com/vi/NP7JLKdO9Dc/hqdefault.jpg"
+    },
     {
       "id": "RGhQw9SfuYI",
       "title": "Dungeons & Dragons: Long Rest Tavern – A Cozy Fantasy Escape on Linux | Fedora 45",
@@ -37,13 +44,6 @@
       "published": "2026-12-02T18:19:52+00:00",
       "url": "https://www.youtube.com/watch?v=lacTU1m7wBk",
       "thumbnail": "https://i.ytimg.com/vi/lacTU1m7wBk/hqdefault.jpg"
-    },
-    {
-      "id": "F92HFH0XtFw",
-      "title": "Defilade on Linux | Modern Trench Warfare RTS with Autonomous AI Soldiers (Fedora 45)",
-      "published": "2026-12-02T16:41:04+00:00",
-      "url": "https://www.youtube.com/watch?v=F92HFH0XtFw",
-      "thumbnail": "https://i.ytimg.com/vi/F92HFH0XtFw/hqdefault.jpg"
     }
   ]
 }
