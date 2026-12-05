@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-05T04:46:42.751592+00:00",
+  "updated_at": "2026-12-05T08:04:10.569380+00:00",
   "videos": [
+    {
+      "id": "RGhQw9SfuYI",
+      "title": "Dungeons & Dragons: Long Rest Tavern – A Cozy Fantasy Escape on Linux | Fedora 45",
+      "published": "2026-12-05T06:53:52+00:00",
+      "url": "https://www.youtube.com/watch?v=RGhQw9SfuYI",
+      "thumbnail": "https://i.ytimg.com/vi/RGhQw9SfuYI/hqdefault.jpg"
+    },
     {
       "id": "Ux5wDVdQOHo",
       "title": "Rocket League | Linux Gameplay & Frametime Inspection (Proton / DXVK / MangoHud)",
@@ -37,13 +44,6 @@
       "published": "2026-12-02T16:41:04+00:00",
       "url": "https://www.youtube.com/watch?v=F92HFH0XtFw",
       "thumbnail": "https://i.ytimg.com/vi/F92HFH0XtFw/hqdefault.jpg"
-    },
-    {
-      "id": "_9DAjO0Wlh0",
-      "title": "Millions of Monsters, One Linux Machine! | MAR: Millions Are Rising – Linux Native on Fedora 45",
-      "published": "2026-12-01T06:17:49+00:00",
-      "url": "https://www.youtube.com/watch?v=_9DAjO0Wlh0",
-      "thumbnail": "https://i.ytimg.com/vi/_9DAjO0Wlh0/hqdefault.jpg"
     }
   ]
 }
