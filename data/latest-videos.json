@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-05T15:05:56.184351+00:00",
+  "updated_at": "2026-12-06T06:47:18.819906+00:00",
   "videos": [
+    {
+      "id": "5uJF3WYOl6k",
+      "title": "Lyssa: Goddess of Rage – Unleashing Divine Fury on Linux!",
+      "published": "2026-12-06T06:04:59+00:00",
+      "url": "https://www.youtube.com/watch?v=5uJF3WYOl6k",
+      "thumbnail": "https://i.ytimg.com/vi/5uJF3WYOl6k/hqdefault.jpg"
+    },
     {
       "id": "NP7JLKdO9Dc",
       "title": "Solasta II on Linux – A New D&D Adventure Under the Telescope! | Linux Observatory",
@@ -37,13 +44,6 @@
       "published": "2026-12-03T16:52:11+00:00",
       "url": "https://www.youtube.com/watch?v=3hJjEk7VJVs",
       "thumbnail": "https://i.ytimg.com/vi/3hJjEk7VJVs/hqdefault.jpg"
-    },
-    {
-      "id": "lacTU1m7wBk",
-      "title": "Idle Pixel Battle on Linux | Free-to-Play Mass Pixel Warfare at 4K | Proton-GE 11-16 • Fedora 45",
-      "published": "2026-12-02T18:19:52+00:00",
-      "url": "https://www.youtube.com/watch?v=lacTU1m7wBk",
-      "thumbnail": "https://i.ytimg.com/vi/lacTU1m7wBk/hqdefault.jpg"
     }
   ]
 }
