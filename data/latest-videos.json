@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-07T07:03:14.840004+00:00",
+  "updated_at": "2026-12-09T04:57:09.626758+00:00",
   "videos": [
+    {
+      "id": "5zZSU-6Cc70",
+      "title": "Untangle the Internet on Linux — Can I Finally Make Sense of This Mess?",
+      "published": "2026-12-09T04:19:21+00:00",
+      "url": "https://www.youtube.com/watch?v=5zZSU-6Cc70",
+      "thumbnail": "https://i.ytimg.com/vi/5zZSU-6Cc70/hqdefault.jpg"
+    },
     {
       "id": "25RUJ5AK1I8",
       "title": "Linux vs. That Damn Grass – Time to Touch Some Grass!",
@@ -37,13 +44,6 @@
       "published": "2026-12-05T04:36:57+00:00",
       "url": "https://www.youtube.com/watch?v=Ux5wDVdQOHo",
       "thumbnail": "https://i.ytimg.com/vi/Ux5wDVdQOHo/hqdefault.jpg"
-    },
-    {
-      "id": "rWzJgIsypNo",
-      "title": "OpenCNC3D (Command & Conquer 64 / RA3D) on Linux — OpenGL & Proton Metrics (RX 7900 XT)",
-      "published": "2026-12-05T03:32:40+00:00",
-      "url": "https://www.youtube.com/watch?v=rWzJgIsypNo",
-      "thumbnail": "https://i.ytimg.com/vi/rWzJgIsypNo/hqdefault.jpg"
     }
   ]
 }
