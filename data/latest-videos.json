@@ -1,8 +1,29 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-10T06:26:14.867276+00:00",
+  "updated_at": "2026-12-10T23:29:25.707060+00:00",
   "videos": [
+    {
+      "id": "5C99qbA5ZCU",
+      "title": "CONTROL RESONANT – Reality Is Breaking, Linux Is Running! | Fedora 45 | Proton-GE 11-17",
+      "published": "2026-12-10T14:23:36+00:00",
+      "url": "https://www.youtube.com/watch?v=5C99qbA5ZCU",
+      "thumbnail": "https://i.ytimg.com/vi/5C99qbA5ZCU/hqdefault.jpg"
+    },
+    {
+      "id": "zl_1H21HNL8",
+      "title": "RESILIENT – Surviving the Impossible on Linux! | Fedora 45",
+      "published": "2026-12-10T07:30:43+00:00",
+      "url": "https://www.youtube.com/watch?v=zl_1H21HNL8",
+      "thumbnail": "https://i.ytimg.com/vi/zl_1H21HNL8/hqdefault.jpg"
+    },
+    {
+      "id": "zr9m6XLygUM",
+      "title": "HARDPACK RALLY – No Proton. No Compromises. Pure Native Linux Racing!",
+      "published": "2026-12-10T07:02:52+00:00",
+      "url": "https://www.youtube.com/watch?v=zr9m6XLygUM",
+      "thumbnail": "https://i.ytimg.com/vi/zr9m6XLygUM/hqdefault.jpg"
+    },
     {
       "id": "I1MQ-8Tsd2A",
       "title": "CALL OF JUAREZ: GUNSLINGER – Six-Shooter Mayhem on Linux! | Fedora 45",
@@ -23,27 +44,6 @@
       "published": "2026-12-09T04:19:21+00:00",
       "url": "https://www.youtube.com/watch?v=5zZSU-6Cc70",
       "thumbnail": "https://i.ytimg.com/vi/5zZSU-6Cc70/hqdefault.jpg"
-    },
-    {
-      "id": "25RUJ5AK1I8",
-      "title": "Linux vs. That Damn Grass – Time to Touch Some Grass!",
-      "published": "2026-12-07T05:49:26+00:00",
-      "url": "https://www.youtube.com/watch?v=25RUJ5AK1I8",
-      "thumbnail": "https://i.ytimg.com/vi/25RUJ5AK1I8/hqdefault.jpg"
-    },
-    {
-      "id": "5uJF3WYOl6k",
-      "title": "Lyssa: Goddess of Rage – Unleashing Divine Fury on Linux!",
-      "published": "2026-12-06T06:04:59+00:00",
-      "url": "https://www.youtube.com/watch?v=5uJF3WYOl6k",
-      "thumbnail": "https://i.ytimg.com/vi/5uJF3WYOl6k/hqdefault.jpg"
-    },
-    {
-      "id": "NP7JLKdO9Dc",
-      "title": "Solasta II on Linux – A New D&D Adventure Under the Telescope! | Linux Observatory",
-      "published": "2026-12-05T15:03:44+00:00",
-      "url": "https://www.youtube.com/watch?v=NP7JLKdO9Dc",
-      "thumbnail": "https://i.ytimg.com/vi/NP7JLKdO9Dc/hqdefault.jpg"
     }
   ]
 }
