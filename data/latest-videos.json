@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-09T16:25:41.868201+00:00",
+  "updated_at": "2026-12-10T06:26:14.867276+00:00",
   "videos": [
+    {
+      "id": "I1MQ-8Tsd2A",
+      "title": "CALL OF JUAREZ: GUNSLINGER – Six-Shooter Mayhem on Linux! | Fedora 45",
+      "published": "2026-12-10T05:25:22+00:00",
+      "url": "https://www.youtube.com/watch?v=I1MQ-8Tsd2A",
+      "thumbnail": "https://i.ytimg.com/vi/I1MQ-8Tsd2A/hqdefault.jpg"
+    },
     {
       "id": "ajzWzGERaGI",
       "title": "ARKHERON on Linux – Chaos, Combat & Performance Under the Fedora 45 Telescope | Proton-GE 11-17",
@@ -37,13 +44,6 @@
       "published": "2026-12-05T15:03:44+00:00",
       "url": "https://www.youtube.com/watch?v=NP7JLKdO9Dc",
       "thumbnail": "https://i.ytimg.com/vi/NP7JLKdO9Dc/hqdefault.jpg"
-    },
-    {
-      "id": "RGhQw9SfuYI",
-      "title": "Dungeons & Dragons: Long Rest Tavern – A Cozy Fantasy Escape on Linux | Fedora 45",
-      "published": "2026-12-05T06:53:52+00:00",
-      "url": "https://www.youtube.com/watch?v=RGhQw9SfuYI",
-      "thumbnail": "https://i.ytimg.com/vi/RGhQw9SfuYI/hqdefault.jpg"
     }
   ]
 }
