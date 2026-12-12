@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-11T12:18:33.376708+00:00",
+  "updated_at": "2026-12-12T21:59:01.633655+00:00",
   "videos": [
+    {
+      "id": "zi7Sr-bdlGQ",
+      "title": "THE TITANS ARE COMING! Attack on Titan 3 – Linux Gameplay on Fedora 45 – Proton Steam Experimental",
+      "published": "2026-12-12T03:34:20+00:00",
+      "url": "https://www.youtube.com/watch?v=zi7Sr-bdlGQ",
+      "thumbnail": "https://i.ytimg.com/vi/zi7Sr-bdlGQ/hqdefault.jpg"
+    },
+    {
+      "id": "fYjdN96ZGSM",
+      "title": "DESCENDERS – No Brakes, No Fear, Just Pure Downhill Chaos! | Linux Gameplay – Fedora 45",
+      "published": "2026-12-11T18:23:16+00:00",
+      "url": "https://www.youtube.com/watch?v=fYjdN96ZGSM",
+      "thumbnail": "https://i.ytimg.com/vi/fYjdN96ZGSM/hqdefault.jpg"
+    },
     {
       "id": "Q802AXHHdWU",
       "title": "EXODUS – Beyond Earth, Beyond Limits! Linux Gameplay | Fedora 45 | Proton-GE 11-17",
@@ -30,20 +44,6 @@
       "published": "2026-12-10T07:02:52+00:00",
       "url": "https://www.youtube.com/watch?v=zr9m6XLygUM",
       "thumbnail": "https://i.ytimg.com/vi/zr9m6XLygUM/hqdefault.jpg"
-    },
-    {
-      "id": "I1MQ-8Tsd2A",
-      "title": "CALL OF JUAREZ: GUNSLINGER – Six-Shooter Mayhem on Linux! | Fedora 45",
-      "published": "2026-12-10T05:25:22+00:00",
-      "url": "https://www.youtube.com/watch?v=I1MQ-8Tsd2A",
-      "thumbnail": "https://i.ytimg.com/vi/I1MQ-8Tsd2A/hqdefault.jpg"
-    },
-    {
-      "id": "ajzWzGERaGI",
-      "title": "ARKHERON on Linux – Chaos, Combat & Performance Under the Fedora 45 Telescope | Proton-GE 11-17",
-      "published": "2026-12-09T15:28:53+00:00",
-      "url": "https://www.youtube.com/watch?v=ajzWzGERaGI",
-      "thumbnail": "https://i.ytimg.com/vi/ajzWzGERaGI/hqdefault.jpg"
     }
   ]
 }
