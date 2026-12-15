@@ -1,8 +1,29 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-14T16:20:39.720240+00:00",
+  "updated_at": "2026-12-15T12:54:10.010093+00:00",
   "videos": [
+    {
+      "id": "dpEHwYmmeac",
+      "title": "EUROPA UNIVERSALIS V — The Fate of Empires, Unfolding on Linux | Fedora 45 | Latest Proton-GE",
+      "published": "2026-12-15T06:18:15+00:00",
+      "url": "https://www.youtube.com/watch?v=dpEHwYmmeac",
+      "thumbnail": "https://i.ytimg.com/vi/dpEHwYmmeac/hqdefault.jpg"
+    },
+    {
+      "id": "g4GI_A0YzzU",
+      "title": "THORNWAKE — Into the Wild, Through the Thorns | Native Linux Gameplay",
+      "published": "2026-12-15T05:43:47+00:00",
+      "url": "https://www.youtube.com/watch?v=g4GI_A0YzzU",
+      "thumbnail": "https://i.ytimg.com/vi/g4GI_A0YzzU/hqdefault.jpg"
+    },
+    {
+      "id": "malqhQk_U0Y",
+      "title": "One Last Grain | Every Frame Counts | Fedora 45 | Latest Proton-GE",
+      "published": "2026-12-15T05:13:10+00:00",
+      "url": "https://www.youtube.com/watch?v=malqhQk_U0Y",
+      "thumbnail": "https://i.ytimg.com/vi/malqhQk_U0Y/hqdefault.jpg"
+    },
     {
       "id": "7jwkppVehaU",
       "title": "DECUBE – THINK OUTSIDE THE CUBE! A Mind-Bending Puzzle Adventure on Linux | Fedora 45",
@@ -23,27 +44,6 @@
       "published": "2026-12-12T03:34:20+00:00",
       "url": "https://www.youtube.com/watch?v=zi7Sr-bdlGQ",
       "thumbnail": "https://i.ytimg.com/vi/zi7Sr-bdlGQ/hqdefault.jpg"
-    },
-    {
-      "id": "fYjdN96ZGSM",
-      "title": "DESCENDERS – No Brakes, No Fear, Just Pure Downhill Chaos! | Linux Gameplay – Fedora 45",
-      "published": "2026-12-11T18:23:16+00:00",
-      "url": "https://www.youtube.com/watch?v=fYjdN96ZGSM",
-      "thumbnail": "https://i.ytimg.com/vi/fYjdN96ZGSM/hqdefault.jpg"
-    },
-    {
-      "id": "Q802AXHHdWU",
-      "title": "EXODUS – Beyond Earth, Beyond Limits! Linux Gameplay | Fedora 45 | Proton-GE 11-17",
-      "published": "2026-12-11T03:47:05+00:00",
-      "url": "https://www.youtube.com/watch?v=Q802AXHHdWU",
-      "thumbnail": "https://i.ytimg.com/vi/Q802AXHHdWU/hqdefault.jpg"
-    },
-    {
-      "id": "5C99qbA5ZCU",
-      "title": "CONTROL RESONANT – Reality Is Breaking, Linux Is Running! | Fedora 45 | Proton-GE 11-17",
-      "published": "2026-12-10T14:23:36+00:00",
-      "url": "https://www.youtube.com/watch?v=5C99qbA5ZCU",
-      "thumbnail": "https://i.ytimg.com/vi/5C99qbA5ZCU/hqdefault.jpg"
     }
   ]
 }
