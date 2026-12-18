@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-16T17:32:47.539509+00:00",
+  "updated_at": "2026-12-18T12:32:03.120255+00:00",
   "videos": [
+    {
+      "id": "rbE8XsCAeh4",
+      "title": "Wingspan on Linux — A Birdwatcher's Paradise, Powered by Linux | Proton-CachyOS",
+      "published": "2026-12-18T08:57:02+00:00",
+      "url": "https://www.youtube.com/watch?v=rbE8XsCAeh4",
+      "thumbnail": "https://i.ytimg.com/vi/rbE8XsCAeh4/hqdefault.jpg"
+    },
+    {
+      "id": "lTqKN_AZ2dI",
+      "title": "Against the Storm on Linux — Surviving the Storm, One Frame at a Time | Latest Proton-CachyOS",
+      "published": "2026-12-18T08:37:13+00:00",
+      "url": "https://www.youtube.com/watch?v=lTqKN_AZ2dI",
+      "thumbnail": "https://i.ytimg.com/vi/lTqKN_AZ2dI/hqdefault.jpg"
+    },
     {
       "id": "qgDOx-m2BcA",
       "title": "Granvir: Zero Front – Free-To-Play Linux Native! Giant Mechs. Brutal Battles. Linux Gaming.",
@@ -30,20 +44,6 @@
       "published": "2026-12-16T07:46:31+00:00",
       "url": "https://www.youtube.com/watch?v=h0hhtZzITUY",
       "thumbnail": "https://i.ytimg.com/vi/h0hhtZzITUY/hqdefault.jpg"
-    },
-    {
-      "id": "0DxEGdn0Cvc",
-      "title": "s&box on Linux – Free-to-Play Sandbox Chaos! | Real Linux Gameplay & MangoHud Performance",
-      "published": "2026-12-16T05:45:24+00:00",
-      "url": "https://www.youtube.com/watch?v=0DxEGdn0Cvc",
-      "thumbnail": "https://i.ytimg.com/vi/0DxEGdn0Cvc/hqdefault.jpg"
-    },
-    {
-      "id": "dpEHwYmmeac",
-      "title": "EUROPA UNIVERSALIS V — The Fate of Empires, Unfolding on Linux | Fedora 45 | Latest Proton-GE",
-      "published": "2026-12-15T06:18:15+00:00",
-      "url": "https://www.youtube.com/watch?v=dpEHwYmmeac",
-      "thumbnail": "https://i.ytimg.com/vi/dpEHwYmmeac/hqdefault.jpg"
     }
   ]
 }
