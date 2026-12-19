@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-19T06:31:41.210371+00:00",
+  "updated_at": "2026-12-19T12:43:54.045255+00:00",
   "videos": [
+    {
+      "id": "Vacr_5apN3Q",
+      "title": "ACE COMBAT 8: WINGS OF THEVE — Taking to the Skies on Linux! | Fedora 45 | Proton-CachyOS",
+      "published": "2026-12-19T07:13:30+00:00",
+      "url": "https://www.youtube.com/watch?v=Vacr_5apN3Q",
+      "thumbnail": "https://i.ytimg.com/vi/Vacr_5apN3Q/hqdefault.jpg"
+    },
     {
       "id": "ElCvgnHFnnk",
       "title": "Fate/EXTRA Record — Rewriting Destiny, One Battle at a Time | Linux Gameplay, Fedora 45",
@@ -37,13 +44,6 @@
       "published": "2026-12-16T16:02:14+00:00",
       "url": "https://www.youtube.com/watch?v=qgDOx-m2BcA",
       "thumbnail": "https://i.ytimg.com/vi/qgDOx-m2BcA/hqdefault.jpg"
-    },
-    {
-      "id": "duNe6xPO9mI",
-      "title": "Drawing Impostor – Sketch, Lie & Get Exposed! | Linux Native! Gameplay",
-      "published": "2026-12-16T15:07:02+00:00",
-      "url": "https://www.youtube.com/watch?v=duNe6xPO9mI",
-      "thumbnail": "https://i.ytimg.com/vi/duNe6xPO9mI/hqdefault.jpg"
     }
   ]
 }
