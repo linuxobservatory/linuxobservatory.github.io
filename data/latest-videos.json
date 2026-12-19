@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-19T12:43:54.045255+00:00",
+  "updated_at": "2026-12-19T17:22:08.755132+00:00",
   "videos": [
+    {
+      "id": "0iFRN1WAaM8",
+      "title": "Drain It All on Linux — How Much Can You Drain Before Everything Goes Down? | Proton-GE 11-19",
+      "published": "2026-12-19T16:15:19+00:00",
+      "url": "https://www.youtube.com/watch?v=0iFRN1WAaM8",
+      "thumbnail": "https://i.ytimg.com/vi/0iFRN1WAaM8/hqdefault.jpg"
+    },
     {
       "id": "Vacr_5apN3Q",
       "title": "ACE COMBAT 8: WINGS OF THEVE — Taking to the Skies on Linux! | Fedora 45 | Proton-CachyOS",
@@ -37,13 +44,6 @@
       "published": "2026-12-18T08:37:13+00:00",
       "url": "https://www.youtube.com/watch?v=lTqKN_AZ2dI",
       "thumbnail": "https://i.ytimg.com/vi/lTqKN_AZ2dI/hqdefault.jpg"
-    },
-    {
-      "id": "qgDOx-m2BcA",
-      "title": "Granvir: Zero Front – Free-To-Play Linux Native! Giant Mechs. Brutal Battles. Linux Gaming.",
-      "published": "2026-12-16T16:02:14+00:00",
-      "url": "https://www.youtube.com/watch?v=qgDOx-m2BcA",
-      "thumbnail": "https://i.ytimg.com/vi/qgDOx-m2BcA/hqdefault.jpg"
     }
   ]
 }
