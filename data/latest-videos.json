@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-18T12:32:03.120255+00:00",
+  "updated_at": "2026-12-19T06:31:41.210371+00:00",
   "videos": [
+    {
+      "id": "ElCvgnHFnnk",
+      "title": "Fate/EXTRA Record — Rewriting Destiny, One Battle at a Time | Linux Gameplay, Fedora 45",
+      "published": "2026-12-19T06:16:24+00:00",
+      "url": "https://www.youtube.com/watch?v=ElCvgnHFnnk",
+      "thumbnail": "https://i.ytimg.com/vi/ElCvgnHFnnk/hqdefault.jpg"
+    },
+    {
+      "id": "NMtcg-4bPp0",
+      "title": "Vampire Party on Linux — A Bloody Good Time, Running on Linux! | Fedora 45",
+      "published": "2026-12-19T05:46:17+00:00",
+      "url": "https://www.youtube.com/watch?v=NMtcg-4bPp0",
+      "thumbnail": "https://i.ytimg.com/vi/NMtcg-4bPp0/hqdefault.jpg"
+    },
     {
       "id": "rbE8XsCAeh4",
       "title": "Wingspan on Linux — A Birdwatcher's Paradise, Powered by Linux | Proton-CachyOS",
@@ -30,20 +44,6 @@
       "published": "2026-12-16T15:07:02+00:00",
       "url": "https://www.youtube.com/watch?v=duNe6xPO9mI",
       "thumbnail": "https://i.ytimg.com/vi/duNe6xPO9mI/hqdefault.jpg"
-    },
-    {
-      "id": "270zLe_2aOU",
-      "title": "The Divided – Can Linux Handle This Dark Survival Experience? Latest Proton-CachyOS (20261203-SLR)",
-      "published": "2026-12-16T13:36:53+00:00",
-      "url": "https://www.youtube.com/watch?v=270zLe_2aOU",
-      "thumbnail": "https://i.ytimg.com/vi/270zLe_2aOU/hqdefault.jpg"
-    },
-    {
-      "id": "h0hhtZzITUY",
-      "title": "WTF Waifu Tactical Force – Anime Chaos Meets Tactical Warfare on Linux!",
-      "published": "2026-12-16T07:46:31+00:00",
-      "url": "https://www.youtube.com/watch?v=h0hhtZzITUY",
-      "thumbnail": "https://i.ytimg.com/vi/h0hhtZzITUY/hqdefault.jpg"
     }
   ]
 }
