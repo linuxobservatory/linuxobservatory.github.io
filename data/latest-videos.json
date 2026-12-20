@@ -1,8 +1,29 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-19T17:22:08.755132+00:00",
+  "updated_at": "2026-12-20T08:31:10.369097+00:00",
   "videos": [
+    {
+      "id": "sgwcPZkl5TA",
+      "title": "ZERO-K Native Linux With Gallium_hud— No Limits. No Mercy. Just Total Warfare. |",
+      "published": "2026-12-20T08:11:20+00:00",
+      "url": "https://www.youtube.com/watch?v=sgwcPZkl5TA",
+      "thumbnail": "https://i.ytimg.com/vi/sgwcPZkl5TA/hqdefault.jpg"
+    },
+    {
+      "id": "xJyzy8ot1BU",
+      "title": "Goose Goose Duck on Linux (2026) — Trust No One, Not Even the Geese! | Fedora 45",
+      "published": "2026-12-20T06:48:50+00:00",
+      "url": "https://www.youtube.com/watch?v=xJyzy8ot1BU",
+      "thumbnail": "https://i.ytimg.com/vi/xJyzy8ot1BU/hqdefault.jpg"
+    },
+    {
+      "id": "gypm72V47Ao",
+      "title": "HOMEGUARD Native Linux With Gallium_hud Metrics — Last Line of Defense on Linux! | Fedora 45",
+      "published": "2026-12-20T04:04:29+00:00",
+      "url": "https://www.youtube.com/watch?v=gypm72V47Ao",
+      "thumbnail": "https://i.ytimg.com/vi/gypm72V47Ao/hqdefault.jpg"
+    },
     {
       "id": "0iFRN1WAaM8",
       "title": "Drain It All on Linux — How Much Can You Drain Before Everything Goes Down? | Proton-GE 11-19",
@@ -23,27 +44,6 @@
       "published": "2026-12-19T06:16:24+00:00",
       "url": "https://www.youtube.com/watch?v=ElCvgnHFnnk",
       "thumbnail": "https://i.ytimg.com/vi/ElCvgnHFnnk/hqdefault.jpg"
-    },
-    {
-      "id": "NMtcg-4bPp0",
-      "title": "Vampire Party on Linux — A Bloody Good Time, Running on Linux! | Fedora 45",
-      "published": "2026-12-19T05:46:17+00:00",
-      "url": "https://www.youtube.com/watch?v=NMtcg-4bPp0",
-      "thumbnail": "https://i.ytimg.com/vi/NMtcg-4bPp0/hqdefault.jpg"
-    },
-    {
-      "id": "rbE8XsCAeh4",
-      "title": "Wingspan on Linux — A Birdwatcher's Paradise, Powered by Linux | Proton-CachyOS",
-      "published": "2026-12-18T08:57:02+00:00",
-      "url": "https://www.youtube.com/watch?v=rbE8XsCAeh4",
-      "thumbnail": "https://i.ytimg.com/vi/rbE8XsCAeh4/hqdefault.jpg"
-    },
-    {
-      "id": "lTqKN_AZ2dI",
-      "title": "Against the Storm on Linux — Surviving the Storm, One Frame at a Time | Latest Proton-CachyOS",
-      "published": "2026-12-18T08:37:13+00:00",
-      "url": "https://www.youtube.com/watch?v=lTqKN_AZ2dI",
-      "thumbnail": "https://i.ytimg.com/vi/lTqKN_AZ2dI/hqdefault.jpg"
     }
   ]
 }
