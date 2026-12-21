@@ -1,8 +1,36 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-20T08:31:10.369097+00:00",
+  "updated_at": "2026-12-21T23:48:07.812383+00:00",
   "videos": [
+    {
+      "id": "ROhgSGRUZXE",
+      "title": "DEAD SPACE 3 on Linux — FROZEN IN SPACE, SURROUNDED BY NIGHTMARES | Full Gameplay Metrics",
+      "published": "2026-12-21T20:37:48+00:00",
+      "url": "https://www.youtube.com/watch?v=ROhgSGRUZXE",
+      "thumbnail": "https://i.ytimg.com/vi/ROhgSGRUZXE/hqdefault.jpg"
+    },
+    {
+      "id": "ILBhayjclWQ",
+      "title": "ASTRONEER on Linux — BUILDING WORLDS ON ANOTHER PLANET | Full Gameplay Metrics",
+      "published": "2026-12-21T19:35:11+00:00",
+      "url": "https://www.youtube.com/watch?v=ILBhayjclWQ",
+      "thumbnail": "https://i.ytimg.com/vi/ILBhayjclWQ/hqdefault.jpg"
+    },
+    {
+      "id": "ds9mEjlJBBU",
+      "title": "Alan Wake (2012) on Linux — THE DARKNESS NEVER LEFT | Full Gameplay Metrics",
+      "published": "2026-12-21T19:05:06+00:00",
+      "url": "https://www.youtube.com/watch?v=ds9mEjlJBBU",
+      "thumbnail": "https://i.ytimg.com/vi/ds9mEjlJBBU/hqdefault.jpg"
+    },
+    {
+      "id": "mxON3ISzNfo",
+      "title": "CachyOS-kernel VS Fedora 45-kernel in GAMING!!!",
+      "published": "2026-12-21T18:06:58+00:00",
+      "url": "https://www.youtube.com/watch?v=mxON3ISzNfo",
+      "thumbnail": "https://i.ytimg.com/vi/mxON3ISzNfo/hqdefault.jpg"
+    },
     {
       "id": "sgwcPZkl5TA",
       "title": "ZERO-K Native Linux With Gallium_hud— No Limits. No Mercy. Just Total Warfare. |",
@@ -16,34 +44,6 @@
       "published": "2026-12-20T06:48:50+00:00",
       "url": "https://www.youtube.com/watch?v=xJyzy8ot1BU",
       "thumbnail": "https://i.ytimg.com/vi/xJyzy8ot1BU/hqdefault.jpg"
-    },
-    {
-      "id": "gypm72V47Ao",
-      "title": "HOMEGUARD Native Linux With Gallium_hud Metrics — Last Line of Defense on Linux! | Fedora 45",
-      "published": "2026-12-20T04:04:29+00:00",
-      "url": "https://www.youtube.com/watch?v=gypm72V47Ao",
-      "thumbnail": "https://i.ytimg.com/vi/gypm72V47Ao/hqdefault.jpg"
-    },
-    {
-      "id": "0iFRN1WAaM8",
-      "title": "Drain It All on Linux — How Much Can You Drain Before Everything Goes Down? | Proton-GE 11-19",
-      "published": "2026-12-19T16:15:19+00:00",
-      "url": "https://www.youtube.com/watch?v=0iFRN1WAaM8",
-      "thumbnail": "https://i.ytimg.com/vi/0iFRN1WAaM8/hqdefault.jpg"
-    },
-    {
-      "id": "Vacr_5apN3Q",
-      "title": "ACE COMBAT 8: WINGS OF THEVE — Taking to the Skies on Linux! | Fedora 45 | Proton-CachyOS",
-      "published": "2026-12-19T07:13:30+00:00",
-      "url": "https://www.youtube.com/watch?v=Vacr_5apN3Q",
-      "thumbnail": "https://i.ytimg.com/vi/Vacr_5apN3Q/hqdefault.jpg"
-    },
-    {
-      "id": "ElCvgnHFnnk",
-      "title": "Fate/EXTRA Record — Rewriting Destiny, One Battle at a Time | Linux Gameplay, Fedora 45",
-      "published": "2026-12-19T06:16:24+00:00",
-      "url": "https://www.youtube.com/watch?v=ElCvgnHFnnk",
-      "thumbnail": "https://i.ytimg.com/vi/ElCvgnHFnnk/hqdefault.jpg"
     }
   ]
 }
