@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-21T23:48:07.812383+00:00",
+  "updated_at": "2026-12-22T04:25:59.929480+00:00",
   "videos": [
+    {
+      "id": "8dzA6vOcJ2g",
+      "title": "ANT MILL INC. on Linux — BUILDING AN EMPIRE, ONE ANT AT A TIME | Full Gameplay Metrics",
+      "published": "2026-12-22T04:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=8dzA6vOcJ2g",
+      "thumbnail": "https://i.ytimg.com/vi/8dzA6vOcJ2g/hqdefault.jpg"
+    },
     {
       "id": "ROhgSGRUZXE",
       "title": "DEAD SPACE 3 on Linux — FROZEN IN SPACE, SURROUNDED BY NIGHTMARES | Full Gameplay Metrics",
@@ -37,13 +44,6 @@
       "published": "2026-12-20T08:11:20+00:00",
       "url": "https://www.youtube.com/watch?v=sgwcPZkl5TA",
       "thumbnail": "https://i.ytimg.com/vi/sgwcPZkl5TA/hqdefault.jpg"
-    },
-    {
-      "id": "xJyzy8ot1BU",
-      "title": "Goose Goose Duck on Linux (2026) — Trust No One, Not Even the Geese! | Fedora 45",
-      "published": "2026-12-20T06:48:50+00:00",
-      "url": "https://www.youtube.com/watch?v=xJyzy8ot1BU",
-      "thumbnail": "https://i.ytimg.com/vi/xJyzy8ot1BU/hqdefault.jpg"
     }
   ]
 }
