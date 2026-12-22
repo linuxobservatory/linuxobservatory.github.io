@@ -1,8 +1,29 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-22T12:02:53.474403+00:00",
+  "updated_at": "2026-12-22T19:13:57.475443+00:00",
   "videos": [
+    {
+      "id": "K8pNXRdYBcw",
+      "title": "CRAZY MACHINES 3 on Linux — ENGINEERING THE MOST INSANE CHAIN REACTIONS | Full Gameplay Metrics",
+      "published": "2026-12-22T15:51:39+00:00",
+      "url": "https://www.youtube.com/watch?v=K8pNXRdYBcw",
+      "thumbnail": "https://i.ytimg.com/vi/K8pNXRdYBcw/hqdefault.jpg"
+    },
+    {
+      "id": "0egB1VXZcxo",
+      "title": "THE CAT LADY on Linux — DESCENDING INTO DARKNESS | Full Gameplay Metrics",
+      "published": "2026-12-22T15:34:13+00:00",
+      "url": "https://www.youtube.com/watch?v=0egB1VXZcxo",
+      "thumbnail": "https://i.ytimg.com/vi/0egB1VXZcxo/hqdefault.jpg"
+    },
+    {
+      "id": "2ahJpduC9Fg",
+      "title": "SOULBOUND: ONLINE on Linux — LOST SOULS, ENDLESS ADVENTURES | Linux Gameplay Plus Metrics",
+      "published": "2026-12-22T12:10:59+00:00",
+      "url": "https://www.youtube.com/watch?v=2ahJpduC9Fg",
+      "thumbnail": "https://i.ytimg.com/vi/2ahJpduC9Fg/hqdefault.jpg"
+    },
     {
       "id": "u4l1-4Q5NXo",
       "title": "LINK PENGUINS on Linux — A PUZZLING ADVENTURE WITH A WADDLE OF PERSONALITY | Full Metrics+Gameplay",
@@ -23,27 +44,6 @@
       "published": "2026-12-22T06:33:50+00:00",
       "url": "https://www.youtube.com/watch?v=HW8x28ueIgk",
       "thumbnail": "https://i.ytimg.com/vi/HW8x28ueIgk/hqdefault.jpg"
-    },
-    {
-      "id": "KkHmcOXD6NY",
-      "title": "SPYRO REIGNITED TRILOGY on Linux — THREE LEGENDARY ADVENTURES, ONE FIERY RETURN | Full Metrics",
-      "published": "2026-12-22T05:54:01+00:00",
-      "url": "https://www.youtube.com/watch?v=KkHmcOXD6NY",
-      "thumbnail": "https://i.ytimg.com/vi/KkHmcOXD6NY/hqdefault.jpg"
-    },
-    {
-      "id": "m6eLpJ513lw",
-      "title": "SLIME RANCHER on Linux — TURNING THE FAR, FAR RANGE INTO A SLIME PARADISE | Full Gameplay Metrics",
-      "published": "2026-12-22T05:05:02+00:00",
-      "url": "https://www.youtube.com/watch?v=m6eLpJ513lw",
-      "thumbnail": "https://i.ytimg.com/vi/m6eLpJ513lw/hqdefault.jpg"
-    },
-    {
-      "id": "UoUJdP8_S-A",
-      "title": "THE FACTORY MUST FALL on Linux — WHEN INDUSTRIAL PRODUCTION TURNS INTO TOTAL CHAOS | Linux Gameplay",
-      "published": "2026-12-22T04:37:46+00:00",
-      "url": "https://www.youtube.com/watch?v=UoUJdP8_S-A",
-      "thumbnail": "https://i.ytimg.com/vi/UoUJdP8_S-A/hqdefault.jpg"
     }
   ]
 }
