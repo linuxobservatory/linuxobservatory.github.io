@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-23T13:01:36.231956+00:00",
+  "updated_at": "2026-12-23T19:33:19.027869+00:00",
   "videos": [
+    {
+      "id": "wIyqvxPPiJc",
+      "title": "THE NUGGET Native on Linux | Chaotic Physics, Absurd Gameplay & Unexpected Mayhem",
+      "published": "2026-12-23T15:49:39+00:00",
+      "url": "https://www.youtube.com/watch?v=wIyqvxPPiJc",
+      "thumbnail": "https://i.ytimg.com/vi/wIyqvxPPiJc/hqdefault.jpg"
+    },
     {
       "id": "6SVgx1yr0d4",
       "title": "The Thaumaturge on Linux | Dark Occult Mysteries, Supernatural Powers & Turn-Based RPG Gameplay",
@@ -37,13 +44,6 @@
       "published": "2026-12-23T07:44:07+00:00",
       "url": "https://www.youtube.com/watch?v=h270e6AbAyE",
       "thumbnail": "https://i.ytimg.com/vi/h270e6AbAyE/hqdefault.jpg"
-    },
-    {
-      "id": "flh7dBeBb2A",
-      "title": "STEAMWORLD DIG 2 on Native Linux — BURIED TREASURES & DEEPER MYSTERIES | Full Gallium_hud Metrics",
-      "published": "2026-12-23T05:22:06+00:00",
-      "url": "https://www.youtube.com/watch?v=flh7dBeBb2A",
-      "thumbnail": "https://i.ytimg.com/vi/flh7dBeBb2A/hqdefault.jpg"
     }
   ]
 }
