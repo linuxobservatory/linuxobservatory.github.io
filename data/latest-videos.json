@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-23T19:33:19.027869+00:00",
+  "updated_at": "2026-12-24T11:55:12.127327+00:00",
   "videos": [
+    {
+      "id": "98lMWEQW2hw",
+      "title": "Afterlight Survival Playtest on Linux | The World Has Fallen. Survival Begins | Mangohud Metrics",
+      "published": "2026-12-24T04:35:10+00:00",
+      "url": "https://www.youtube.com/watch?v=98lMWEQW2hw",
+      "thumbnail": "https://i.ytimg.com/vi/98lMWEQW2hw/hqdefault.jpg"
+    },
+    {
+      "id": "GULAmSvUDTA",
+      "title": "Let It Snow on Native Linux | Building a Winter Wonderland, One Snowflake at a Time | Mangohud",
+      "published": "2026-12-24T03:53:28+00:00",
+      "url": "https://www.youtube.com/watch?v=GULAmSvUDTA",
+      "thumbnail": "https://i.ytimg.com/vi/GULAmSvUDTA/hqdefault.jpg"
+    },
     {
       "id": "wIyqvxPPiJc",
       "title": "THE NUGGET Native on Linux | Chaotic Physics, Absurd Gameplay & Unexpected Mayhem",
@@ -30,20 +44,6 @@
       "published": "2026-12-23T09:09:32+00:00",
       "url": "https://www.youtube.com/watch?v=XmLOf-1xsBM",
       "thumbnail": "https://i.ytimg.com/vi/XmLOf-1xsBM/hqdefault.jpg"
-    },
-    {
-      "id": "Jvl9YkRPJU0",
-      "title": "ICARUS on Linux | Surviving the Harshest Frontier – Real Gameplay & MangoHud Metrics",
-      "published": "2026-12-23T08:29:09+00:00",
-      "url": "https://www.youtube.com/watch?v=Jvl9YkRPJU0",
-      "thumbnail": "https://i.ytimg.com/vi/Jvl9YkRPJU0/hqdefault.jpg"
-    },
-    {
-      "id": "h270e6AbAyE",
-      "title": "ENDLESS Space 2 on Linux | A Galactic 4X Strategy Odyssey Across the Stars | Mangohud Metrics",
-      "published": "2026-12-23T07:44:07+00:00",
-      "url": "https://www.youtube.com/watch?v=h270e6AbAyE",
-      "thumbnail": "https://i.ytimg.com/vi/h270e6AbAyE/hqdefault.jpg"
     }
   ]
 }
