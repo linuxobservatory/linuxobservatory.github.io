@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-24T11:55:12.127327+00:00",
+  "updated_at": "2026-12-25T10:51:19.028084+00:00",
   "videos": [
+    {
+      "id": "3sViz8vqv98",
+      "title": "Dimhaven: The Lost Source | Native Linux | A Forgotten Island | Gallium_hud Metrics",
+      "published": "2026-12-25T08:07:59+00:00",
+      "url": "https://www.youtube.com/watch?v=3sViz8vqv98",
+      "thumbnail": "https://i.ytimg.com/vi/3sViz8vqv98/hqdefault.jpg"
+    },
+    {
+      "id": "KbM28XpVl8M",
+      "title": "KARDS – The WWII Card Game on Linux | Free-to-Play Warfare, Tactical Decks & Historic Battles",
+      "published": "2026-12-25T06:13:53+00:00",
+      "url": "https://www.youtube.com/watch?v=KbM28XpVl8M",
+      "thumbnail": "https://i.ytimg.com/vi/KbM28XpVl8M/hqdefault.jpg"
+    },
     {
       "id": "98lMWEQW2hw",
       "title": "Afterlight Survival Playtest on Linux | The World Has Fallen. Survival Begins | Mangohud Metrics",
@@ -30,20 +44,6 @@
       "published": "2026-12-23T11:19:35+00:00",
       "url": "https://www.youtube.com/watch?v=6SVgx1yr0d4",
       "thumbnail": "https://i.ytimg.com/vi/6SVgx1yr0d4/hqdefault.jpg"
-    },
-    {
-      "id": "hIWVeGbI4KU",
-      "title": "Police Simulator: Patrol Officers on Linux | Realistic Police Patrol & City Enforcement",
-      "published": "2026-12-23T09:28:38+00:00",
-      "url": "https://www.youtube.com/watch?v=hIWVeGbI4KU",
-      "thumbnail": "https://i.ytimg.com/vi/hIWVeGbI4KU/hqdefault.jpg"
-    },
-    {
-      "id": "XmLOf-1xsBM",
-      "title": "MARVEL'S MIDNIGHT SUNS on Linux | Superheroes, Strategy & Tactical Combat – Real Gameplay Metrics",
-      "published": "2026-12-23T09:09:32+00:00",
-      "url": "https://www.youtube.com/watch?v=XmLOf-1xsBM",
-      "thumbnail": "https://i.ytimg.com/vi/XmLOf-1xsBM/hqdefault.jpg"
     }
   ]
 }
