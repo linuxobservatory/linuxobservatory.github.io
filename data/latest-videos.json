@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-25T10:51:19.028084+00:00",
+  "updated_at": "2026-12-29T22:51:15.256681+00:00",
   "videos": [
+    {
+      "id": "wpJyye-nbeo",
+      "title": "Peel the Earth NATIVE on Linux | Dig Deep Uncover the Unknown & Reshape the World | Mangohud Metrics",
+      "published": "2026-12-29T17:44:33+00:00",
+      "url": "https://www.youtube.com/watch?v=wpJyye-nbeo",
+      "thumbnail": "https://i.ytimg.com/vi/wpJyye-nbeo/hqdefault.jpg"
+    },
     {
       "id": "3sViz8vqv98",
       "title": "Dimhaven: The Lost Source | Native Linux | A Forgotten Island | Gallium_hud Metrics",
@@ -37,13 +44,6 @@
       "published": "2026-12-23T15:49:39+00:00",
       "url": "https://www.youtube.com/watch?v=wIyqvxPPiJc",
       "thumbnail": "https://i.ytimg.com/vi/wIyqvxPPiJc/hqdefault.jpg"
-    },
-    {
-      "id": "6SVgx1yr0d4",
-      "title": "The Thaumaturge on Linux | Dark Occult Mysteries, Supernatural Powers & Turn-Based RPG Gameplay",
-      "published": "2026-12-23T11:19:35+00:00",
-      "url": "https://www.youtube.com/watch?v=6SVgx1yr0d4",
-      "thumbnail": "https://i.ytimg.com/vi/6SVgx1yr0d4/hqdefault.jpg"
     }
   ]
 }
