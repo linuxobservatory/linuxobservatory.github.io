@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-29T22:51:15.256681+00:00",
+  "updated_at": "2026-12-31T14:23:53.848745+00:00",
   "videos": [
+    {
+      "id": "OtqYXA49vM4",
+      "title": "FOB Thunder – Bringing the Battlefield to Native Linux | Tactical Warfare Gameplay | With Metrics",
+      "published": "2026-12-31T07:16:01+00:00",
+      "url": "https://www.youtube.com/watch?v=OtqYXA49vM4",
+      "thumbnail": "https://i.ytimg.com/vi/OtqYXA49vM4/hqdefault.jpg"
+    },
+    {
+      "id": "8e6o3TA3GuQ",
+      "title": "JIAOHUN on Linux – The Last Night of 1999 | Chinese Psychological Horror | Gameplay & Performance",
+      "published": "2026-12-31T06:44:18+00:00",
+      "url": "https://www.youtube.com/watch?v=8e6o3TA3GuQ",
+      "thumbnail": "https://i.ytimg.com/vi/8e6o3TA3GuQ/hqdefault.jpg"
+    },
     {
       "id": "wpJyye-nbeo",
       "title": "Peel the Earth NATIVE on Linux | Dig Deep Uncover the Unknown & Reshape the World | Mangohud Metrics",
@@ -30,20 +44,6 @@
       "published": "2026-12-24T04:35:10+00:00",
       "url": "https://www.youtube.com/watch?v=98lMWEQW2hw",
       "thumbnail": "https://i.ytimg.com/vi/98lMWEQW2hw/hqdefault.jpg"
-    },
-    {
-      "id": "GULAmSvUDTA",
-      "title": "Let It Snow on Native Linux | Building a Winter Wonderland, One Snowflake at a Time | Mangohud",
-      "published": "2026-12-24T03:53:28+00:00",
-      "url": "https://www.youtube.com/watch?v=GULAmSvUDTA",
-      "thumbnail": "https://i.ytimg.com/vi/GULAmSvUDTA/hqdefault.jpg"
-    },
-    {
-      "id": "wIyqvxPPiJc",
-      "title": "THE NUGGET Native on Linux | Chaotic Physics, Absurd Gameplay & Unexpected Mayhem",
-      "published": "2026-12-23T15:49:39+00:00",
-      "url": "https://www.youtube.com/watch?v=wIyqvxPPiJc",
-      "thumbnail": "https://i.ytimg.com/vi/wIyqvxPPiJc/hqdefault.jpg"
     }
   ]
 }
