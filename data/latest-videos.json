@@ -1,8 +1,22 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2026-12-31T14:23:53.848745+00:00",
+  "updated_at": "2027-01-01T22:56:13.836998+00:00",
   "videos": [
+    {
+      "id": "-AL7pcao-zU",
+      "title": "The Last Kilowatt on Linux – Every Watt Counts | Linux Gameplay | Mangohud Metrics",
+      "published": "2027-01-01T18:14:08+00:00",
+      "url": "https://www.youtube.com/watch?v=-AL7pcao-zU",
+      "thumbnail": "https://i.ytimg.com/vi/-AL7pcao-zU/hqdefault.jpg"
+    },
+    {
+      "id": "E0P7GjqnLHw",
+      "title": "Flarefall – Linux Gameplay & Real-Time Performance | AMD Radeon | Mangohud",
+      "published": "2027-01-01T17:54:48+00:00",
+      "url": "https://www.youtube.com/watch?v=E0P7GjqnLHw",
+      "thumbnail": "https://i.ytimg.com/vi/E0P7GjqnLHw/hqdefault.jpg"
+    },
     {
       "id": "OtqYXA49vM4",
       "title": "FOB Thunder – Bringing the Battlefield to Native Linux | Tactical Warfare Gameplay | With Metrics",
@@ -30,20 +44,6 @@
       "published": "2026-12-25T08:07:59+00:00",
       "url": "https://www.youtube.com/watch?v=3sViz8vqv98",
       "thumbnail": "https://i.ytimg.com/vi/3sViz8vqv98/hqdefault.jpg"
-    },
-    {
-      "id": "KbM28XpVl8M",
-      "title": "KARDS – The WWII Card Game on Linux | Free-to-Play Warfare, Tactical Decks & Historic Battles",
-      "published": "2026-12-25T06:13:53+00:00",
-      "url": "https://www.youtube.com/watch?v=KbM28XpVl8M",
-      "thumbnail": "https://i.ytimg.com/vi/KbM28XpVl8M/hqdefault.jpg"
-    },
-    {
-      "id": "98lMWEQW2hw",
-      "title": "Afterlight Survival Playtest on Linux | The World Has Fallen. Survival Begins | Mangohud Metrics",
-      "published": "2026-12-24T04:35:10+00:00",
-      "url": "https://www.youtube.com/watch?v=98lMWEQW2hw",
-      "thumbnail": "https://i.ytimg.com/vi/98lMWEQW2hw/hqdefault.jpg"
     }
   ]
 }
