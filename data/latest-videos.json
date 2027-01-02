@@ -1,8 +1,15 @@
 {
   "channel_id": "UCNq7pDavJRTEjg3AOdcuMAg",
   "channel": "https://www.youtube.com/@LinuxObservatory",
-  "updated_at": "2027-01-01T22:56:13.836998+00:00",
+  "updated_at": "2027-01-02T10:46:56.989035+00:00",
   "videos": [
+    {
+      "id": "BAxPjDt3WT4",
+      "title": "TankRat on Linux – Steel, Fire & Performance | In-Game Benchmark & Gameplay | Mangohud Metrics",
+      "published": "2027-01-02T06:48:44+00:00",
+      "url": "https://www.youtube.com/watch?v=BAxPjDt3WT4",
+      "thumbnail": "https://i.ytimg.com/vi/BAxPjDt3WT4/hqdefault.jpg"
+    },
     {
       "id": "-AL7pcao-zU",
       "title": "The Last Kilowatt on Linux – Every Watt Counts | Linux Gameplay | Mangohud Metrics",
@@ -37,13 +44,6 @@
       "published": "2026-12-29T17:44:33+00:00",
       "url": "https://www.youtube.com/watch?v=wpJyye-nbeo",
       "thumbnail": "https://i.ytimg.com/vi/wpJyye-nbeo/hqdefault.jpg"
-    },
-    {
-      "id": "3sViz8vqv98",
-      "title": "Dimhaven: The Lost Source | Native Linux | A Forgotten Island | Gallium_hud Metrics",
-      "published": "2026-12-25T08:07:59+00:00",
-      "url": "https://www.youtube.com/watch?v=3sViz8vqv98",
-      "thumbnail": "https://i.ytimg.com/vi/3sViz8vqv98/hqdefault.jpg"
     }
   ]
 }
